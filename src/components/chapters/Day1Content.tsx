@@ -107,7 +107,7 @@ export function Day1Content() {
         these 3 things:
       </P>
 
-      <Callout variant="recipe" title="The 3-step subspace test (C11)">
+      <Callout variant="recipe" title="The 3-step subspace test">
         <ol className="list-decimal space-y-1.5 pl-5">
           <li>
             <strong>Has zero (always check first):</strong> check that{" "}
@@ -131,18 +131,20 @@ export function Day1Content() {
         </ol>
       </Callout>
 
-      <Callout variant="ojo" title="The 3 classic counterexamples from class">
+      <Callout variant="ojo" title="The 3 classic counterexamples that always fail">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
             <strong>Nonzero constants in equations:</strong>{" "}
             <MathTex tex="x + y = 2" /> or <MathTex tex="x = y + 1" /> → fails{" "}
-            <MathTex tex="0 \in S" /> immediately.
+            <MathTex tex="0 \in S" /> immediately (plugging in{" "}
+            <MathTex tex="0,0" /> gives <MathTex tex="0 = 2" />).
           </li>
           <li>
             <strong>Matrices with fixed nonzero entries:</strong>{" "}
             <Term es="matrices triangulares inferiores">lower-triangular matrices</Term>{" "}
-            with 1s on the diagonal (C12 Prob 1b) → misses the zero matrix, and
-            adding two of them turns the diagonal into 2s.
+            like <MathTex tex="\begin{pmatrix}1 & 0\\ a & 1\end{pmatrix}" /> →
+            misses the zero matrix, and adding two of them turns the diagonal
+            into 2s instead of 1s.
           </li>
           <li>
             <strong>Inequalities / sign restrictions:</strong> strictly positive
@@ -169,7 +171,7 @@ export function Day1Content() {
           </>
         }
         options={[
-          { label: <MathTex tex="S_1 = \left\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} : a + d = 0\right\} \text{ (zero trace, C12 1e)}" /> },
+          { label: <MathTex tex="S_1 = \left\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} : a + d = 0\right\} \text{ (diagonal adds to 0)}" /> },
           { label: <MathTex tex="S_2 = \left\{\begin{pmatrix} 1 & 0 \\ a & 1 \end{pmatrix} : a \in \mathbb{R}\right\}" /> },
           { label: <MathTex tex="S_3 = \left\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} : \det = 1\right\}" /> },
         ]}
@@ -216,8 +218,9 @@ export function Day1Content() {
         <MathExplain id="span">
           <MathTex tex="\operatorname{span}\{v_1, \dots, v_k\}" />
         </MathExplain>
-        . By the C13 theorem, the span of any collection of vectors is
-        automatically a subspace.
+        . Handy fact: the span of <em>any</em> list of vectors is automatically
+        a subspace (setting all weights to 0 gives you zero, and adding or
+        scaling combinations just produces another combination).
       </P>
 
       <BlockCheckpoint id="d1-3" />

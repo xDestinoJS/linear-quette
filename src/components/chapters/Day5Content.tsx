@@ -18,7 +18,7 @@ import { KernelImageLab } from "@/components/playgrounds/KernelImageLab";
 export function Day5Content() {
   return (
     <>
-      <H2>1. Change of basis for a linear map (C21)</H2>
+      <H2>1. Change of basis for a linear map</H2>
       <P>
         The exact same transformation (say, a reflection or stretch) can look
         messy in the standard grid, or super simple in a better-aligned basis.
@@ -113,20 +113,29 @@ export function Day5Content() {
       <H2>3. Injective, surjective, bijective & invertible</H2>
 
       <Callout variant="theorem" title="Fast classification rules for T : V → W (matrix A is m×n)">
-        <ul className="list-disc space-y-1.5 pl-5">
+        <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong><Term es="inyectiva">Injective</Term> (no two inputs collide):</strong>{" "}
             <MathTex tex="\ker(T) = \{0\} \iff \dim(\ker T) = 0 \iff \operatorname{rg}(A) = \dim(V)" />.{" "}
-            <span className="text-rose-700">(Impossible if n &gt; m.)</span>
+            <span className="text-rose-700">
+              Impossible if <MathTex tex="n > m" /> (e.g.{" "}
+              <MathTex tex="\mathbb{R}^3 \to \mathbb{R}^2" /> always crushes at
+              least one direction).
+            </span>
           </li>
           <li>
             <strong><Term es="sobreyectiva">Surjective</Term> (hits every output in W):</strong>{" "}
             <MathTex tex="\operatorname{Im}(T) = W \iff \operatorname{rg}(A) = \dim(W)" />.{" "}
-            <span className="text-rose-700">(Impossible if n &lt; m.)</span>
+            <span className="text-rose-700">
+              Impossible if <MathTex tex="n < m" /> (e.g.{" "}
+              <MathTex tex="\mathbb{R}^2 \to \mathbb{R}^3" /> can only paint a
+              flat 2D sheet inside 3D).
+            </span>
           </li>
           <li>
             <strong>
-              <Term es="invertible">Invertible</Term> (when dim V = dim W):
+              <Term es="invertible">Invertible</Term> (reversible 1-to-1 match,
+              only when <MathTex tex="\dim V = \dim W" />):
             </strong>{" "}
             all 5 mean the exact same thing (
             <MathExplain id="iff">
@@ -148,8 +157,7 @@ export function Day5Content() {
           <>
             With zero algebra, why can&apos;t{" "}
             <MathTex tex="T : \mathbb{R}^2 \to \mathbb{R}^3" /> given by{" "}
-            <MathTex tex="T(v_1, v_2) = (v_1, v_2, v_1+v_2)" /> (TL Sheet #13) be
-            invertible?
+            <MathTex tex="T(v_1, v_2) = (v_1, v_2, v_1+v_2)" /> be invertible?
           </>
         }
         options={[
@@ -169,7 +177,7 @@ export function Day5Content() {
 
       <BlockCheckpoint id="d5-3" />
 
-      <H2>4. Key problems (C21, C22 & TL Sheet)</H2>
+      <H2>4. Key exam problems</H2>
 
       <WorkedProblem
         id="d5-listado-10"

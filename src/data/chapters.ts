@@ -89,7 +89,7 @@ u = c1·v1 + ... + ck·vk ⇔ linear system Ax = u is consistent (compatible).`,
     toc: [
       { id: "1-what-linear-independence-actually-measures", label: "Linear independence" },
       { id: "2-basis-dimension-the-4-golden-shortcuts", label: "Basis, dimension & 4 rules" },
-      { id: "3-basis-extension-c15-exam-problems", label: "Basis extension & problems" },
+      { id: "3-basis-extension-exam-problems", label: "Basis extension & problems" },
     ],
     copySummary: `# Day 2 — Linear Independence, Bases & Dimension (C13, C15, C16)
 
@@ -131,9 +131,9 @@ u = c1·v1 + ... + ck·vk ⇔ linear system Ax = u is consistent (compatible).`,
     ],
     toc: [
       { id: "1-the-4-fundamental-subspaces-of-a-matrix", label: "The 4 fundamental subspaces" },
-      { id: "2-sum-of-subspaces-grassmann-s-formula-c17", label: "Subspace sums & Grassmann" },
-      { id: "3-coordinates-change-of-basis-matrix-c17-notation", label: "Coordinates & change of basis" },
-      { id: "4-key-problems-c16-c19-ev-sheet", label: "Key problems (C16, C19)" },
+      { id: "2-sum-of-subspaces-grassmann-s-formula", label: "Subspace sums & Grassmann" },
+      { id: "3-coordinates-change-of-basis-matrix", label: "Coordinates & change of basis" },
+      { id: "4-key-exam-problems", label: "Key exam problems" },
     ],
     copySummary: `# Day 3 — The 4 Subspaces, Sums & Change of Basis (C17, C19)
 
@@ -176,9 +176,9 @@ Columns of P_{B'}^B = coordinates of vectors of B' expressed in B.`,
     ],
     toc: [
       { id: "1-what-makes-a-function-linear", label: "What makes a map linear?" },
-      { id: "2-seeing-matrices-as-motion-c18-c20", label: "Seeing matrices as motion" },
-      { id: "3-the-exact-recipe-for-a-b-c-c18-c20-c22", label: "The 3-step recipe for A_B^C" },
-      { id: "4-key-class-tl-sheet-problems", label: "Key class & TL problems" },
+      { id: "2-seeing-matrices-as-motion", label: "Seeing matrices as motion" },
+      { id: "3-the-exact-recipe-for-a-b-c", label: "The 3-step recipe for A_B^C" },
+      { id: "4-key-exam-problems", label: "Key exam problems" },
     ],
     copySummary: `# Day 4 — Linear Transformations & Matrix Representation (C18, C20)
 
@@ -216,10 +216,10 @@ Column j = [T(v_j)]_C (apply T to input basis B, express in output basis C).`,
       { id: "d5-4", label: "Solve C22 Prob 1 & 4 and TL Sheet #10, #13", minutes: "25 min" },
     ],
     toc: [
-      { id: "1-change-of-basis-for-a-linear-map-c21", label: "Basis change for T (A' = DAC)" },
+      { id: "1-change-of-basis-for-a-linear-map", label: "Basis change for T (A' = DAC)" },
       { id: "2-kernel-ker-t-image-im-t-rank-nullity", label: "Kernel, Image & Rank-Nullity" },
       { id: "3-injective-surjective-bijective-invertible", label: "Injective, surjective & inverse" },
-      { id: "4-key-problems-c21-c22-tl-sheet", label: "Key problems (C21, C22)" },
+      { id: "4-key-exam-problems", label: "Key exam problems" },
     ],
     copySummary: `# Day 5 — Basis Change in T.L., ker(T), Im(T) & Inverse (C21, C22)
 

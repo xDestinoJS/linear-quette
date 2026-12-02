@@ -85,28 +85,35 @@ export function Day3Content() {
 
       <MathTex tex="\operatorname{rg}(A) + \dim N(A) = n \qquad \text{and} \qquad \operatorname{rg}(A^T) = \operatorname{rg}(A)" block />
 
-      <Callout variant="note" title="Connection to Ax = b (C19 Prob 1)">
+      <Callout variant="note" title="How this connects to solving Ax = b">
         The system <MathTex tex="Ax = b" /> has a solution iff{" "}
-        <MathTex tex="b \in C(A)" />. Whenever a solution exists, the{" "}
-        <Term es="solución general">general solution</Term> is always{" "}
-        <MathTex tex="x = x_{\text{particular}} + x_{\text{null}}" /> (any one
-        particular solution plus all of <MathTex tex="N(A)" />).
+        <MathTex tex="b" /> is one of the outputs the matrix can actually reach
+        (<MathTex tex="b \in C(A)" />). When a solution exists,{" "}
+        <strong>every</strong> solution looks like{" "}
+        <MathTex tex="x = x_{\text{particular}} + x_{\text{null}}" />: take any
+        one working solution, then add any vector from <MathTex tex="N(A)" />{" "}
+        (since <MathTex tex="A(x_p + x_n) = b + 0 = b" />!).
       </Callout>
 
       <BlockCheckpoint id="d3-1" />
 
-      <H2>2. Sum of subspaces & Grassmann&apos;s formula (C17)</H2>
+      <H2>2. Sum of subspaces & Grassmann&apos;s formula</H2>
       <P>
         For two subspaces <MathTex tex="W_1, W_2 \subset V" />, their{" "}
         <Term es="suma de subespacios">sum</Term>{" "}
         <MathTex tex="W_1 + W_2 = \{u + v : u \in W_1, v \in W_2\}" /> and their
-        intersection <MathTex tex="W_1 \cap W_2" /> are both subspaces obeying
-        Grassmann&apos;s formula:
+        overlap <MathTex tex="W_1 \cap W_2" /> are both subspaces. Just like
+        counting two overlapping circles without double-counting the overlap,
+        their dimensions obey Grassmann&apos;s formula:
       </P>
       <MathTex tex="\dim(W_1 + W_2) = \dim(W_1) + \dim(W_2) - \dim(W_1 \cap W_2)" block />
       <P>
-        When <MathTex tex="W_1 + W_2 = V" /> and{" "}
-        <MathTex tex="W_1 \cap W_2 = \{0\}" />, we call it a{" "}
+        For example, two distinct 2D planes through the origin in{" "}
+        <MathTex tex="\mathbb{R}^3" /> overlap along a 1D line, so{" "}
+        <MathTex tex="\dim(W_1 + W_2) = 2 + 2 - 1 = 3" /> (together they fill
+        all of 3D space). When <MathTex tex="W_1 + W_2 = V" /> and they have{" "}
+        <strong>zero overlap</strong> (<MathTex tex="W_1 \cap W_2 = \{0\}" />),
+        we call it a{" "}
         <strong className="font-medium text-[#1a1817]">
           <Term es="suma directa">direct sum</Term>
         </strong>{" "}
@@ -119,7 +126,7 @@ export function Day3Content() {
 
       <BlockCheckpoint id="d3-2" />
 
-      <H2>3. Coordinates & Change-of-Basis Matrix (C17 Notation)</H2>
+      <H2>3. Coordinates & Change-of-Basis Matrix</H2>
       <P>
         The exact same arrow in space can have different coordinates depending
         on which basis grid you measure it with (like describing the same
@@ -159,7 +166,7 @@ export function Day3Content() {
           <li>
             <strong>From <MathTex tex="\mathcal{B}_c" /> to <MathTex tex="\mathcal{B}'" />:</strong>{" "}
             <MathTex tex="P_{\mathcal{B}_c}^{\mathcal{B}'} = \left(P_{\mathcal{B}'}^{\mathcal{B}_c}\right)^{-1}" />{" "}
-            (or solve for <MathTex tex="[e_j]_{\mathcal{B}'}" /> directly as in C19 Prob 6).
+            (or solve directly for each standard vector <MathTex tex="[e_j]_{\mathcal{B}'}" />).
           </li>
         </ul>
       </Callout>
@@ -193,7 +200,7 @@ export function Day3Content() {
 
       <BlockCheckpoint id="d3-3" />
 
-      <H2>4. Key problems (C16, C19 & EV Sheet)</H2>
+      <H2>4. Key exam problems</H2>
 
       <WorkedProblem
         id="d3-listado-5"

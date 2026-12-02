@@ -44,30 +44,31 @@ export function Day4Content() {
         </li>
       </ul>
 
-      <Callout variant="ojo" title="The C20 Prob 2 & 3 trap (T(0) = 0)">
+      <Callout variant="ojo" title="The #1 Linearity Trap: T(0) = 0 only proves failure, not success">
         <p className="mb-1.5">
           • If <MathTex tex="T(0) \neq 0" /> (e.g. <MathTex tex="F(x)=(x,2)" />{" "}
           or <MathTex tex="T(x,y)=(0,1)" />), you can <strong>immediately</strong>{" "}
-          conclude it is NOT linear.
+          stop — it is NOT linear.
         </p>
         <p>
           • <strong>Careful:</strong> <MathTex tex="T(0)=0" /> alone does{" "}
-          <strong>not prove</strong> linearity. Classic C20 Prob 3
-          counterexample: <MathTex tex="T(x,y) = (x^2+y^2, x)" /> sends{" "}
+          <strong>not prove</strong> linearity. Counterexample:{" "}
+          <MathTex tex="T(x,y) = (x^2+y^2, x)" /> sends{" "}
           <MathTex tex="(0,0)" /> to <MathTex tex="(0,0)" />, yet fails{" "}
-          <MathTex tex="T(u+v)=T(u)+T(v)" /> because of the squared terms.
+          <MathTex tex="T(u+v)=T(u)+T(v)" /> because of the squared terms (try{" "}
+          <MathTex tex="u = v = (1,0)" />: <MathTex tex="T(2,0)=(4,2) \neq (2,2) = T(1,0)+T(1,0)" />).
         </p>
       </Callout>
 
       <BlockCheckpoint id="d4-1" />
 
-      <H2>2. Seeing matrices as motion (C18 & C20)</H2>
+      <H2>2. Seeing matrices as motion</H2>
       <P>
-        The core theorem of C18 says that{" "}
+        Here&apos;s the magic link between functions and matrices:{" "}
         <strong>every linear transformation</strong> from an{" "}
         <MathTex tex="n" />-dimensional space to an <MathTex tex="m" />-dimensional
-        space can be represented by a unique <MathTex tex="m \times n" /> matrix
-        (once bases are fixed).
+        space can be written as one unique <MathTex tex="m \times n" /> matrix
+        (once you pick bases).
       </P>
       <P>
         In the <Term es="base canónica">standard basis</Term>, reading a matrix
@@ -81,12 +82,12 @@ export function Day4Content() {
 
       <MatrixTransformLab />
       <HandNote>
-        ↑ Hit “Animate I → A” on the Shear (C20 Prob 5) and Rotation (TL #5b) — once you see the basis vectors move, matrix columns make immediate sense.
+        ↑ Hit “Animate I → A” on the Shear and Rotation presets — once you watch e₁ and e₂ move, matrix columns click immediately.
       </HandNote>
 
       <BlockCheckpoint id="d4-2" />
 
-      <H2>3. The exact recipe for A_B^C (C18, C20, C22)</H2>
+      <H2>3. The exact recipe for A_B^C</H2>
       <P>
         Pick an input basis <MathTex tex="\mathcal{B} = \{v_1,\dots,v_n\}" /> in
         the <Term es="espacio de partida / dominio">input space</Term>{" "}
@@ -123,12 +124,11 @@ export function Day4Content() {
       </Callout>
 
       <Callout variant="note" title="Check polynomial basis order on the exam!">
-        In Prof. León&apos;s problem sheets (TL #7, #8c, #8d & C22 Prob 2), the
-        standard basis of <MathTex tex="\mathcal{P}_{\mathbb{R}}^2" /> is
-        usually ordered <strong>descending</strong> as{" "}
-        <MathTex tex="\mathcal{C} = \{t^2, t, 1\}" /> (occasionally ascending{" "}
-        <MathTex tex="\{1, x, x^2\}" /> in C18). Always double-check the exact
-        order stated in the problem before writing columns!
+        In your professor&apos;s exam problems, the standard basis of{" "}
+        <MathTex tex="\mathcal{P}_{\mathbb{R}}^2" /> is usually ordered{" "}
+        <strong>descending</strong> as <MathTex tex="\mathcal{C} = \{t^2, t, 1\}" />{" "}
+        (though occasionally ascending <MathTex tex="\{1, x, x^2\}" />). Always
+        check the exact order written in the problem before filling in columns!
       </Callout>
 
       <QuickCheck
@@ -157,7 +157,7 @@ export function Day4Content() {
 
       <BlockCheckpoint id="d4-3" />
 
-      <H2>4. Key class & TL Sheet problems</H2>
+      <H2>4. Key exam problems</H2>
 
       <WorkedProblem
         id="d4-listado-2"

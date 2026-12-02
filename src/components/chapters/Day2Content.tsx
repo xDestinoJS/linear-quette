@@ -87,56 +87,105 @@ export function Day2Content() {
 
       <H2>2. Basis, dimension & the 4 golden shortcuts</H2>
       <P>
-        A <strong className="font-medium text-[#1a1817]"><Term es="base">basis</Term></strong>{" "}
-        <MathTex tex="\mathcal{B}" /> is the exact minimal set of building-block
-        vectors you need to reach every point in <MathTex tex="V" /> — nothing
-        missing, nothing redundant. In math terms, it has to be both{" "}
-        <strong>linearly independent</strong> (no duplicates) and a{" "}
-        <strong><Term es="sistema generador">spanning set</Term></strong>{" "}
-        (reaches everything). Every basis of <MathTex tex="V" /> has the exact
-        same count of vectors — that count is its{" "}
-        <strong className="font-medium text-[#1a1817]">dimension</strong>,{" "}
-        <MathTex tex="\dim(V)" />.
+        Think of a{" "}
+        <strong className="font-medium text-[#1a1817]"><Term es="base">basis</Term></strong>{" "}
+        <MathTex tex="\mathcal{B}" /> as the exact starter kit of LEGO bricks
+        you need to build an entire space: <strong>no duplicate bricks</strong>{" "}
+        (linearly independent) and <strong>enough variety to reach every corner</strong>{" "}
+        (<Term es="sistema generador">spanning set</Term>). The{" "}
+        <strong className="font-medium text-[#1a1817]">dimension</strong>{" "}
+        <MathTex tex="\dim(V)" /> is simply the exact number of bricks in that kit.
       </P>
 
-      <div className="my-5 grid grid-cols-3 gap-2 text-center text-[13px]">
-        <div className="rounded-xl border border-[#eceae7] bg-[#faf9f8] p-3">
-          <div className="font-mono text-[11px] text-[#8a847e]">Tuples</div>
+      <P>
+        Before using any shortcut, count the dimension (the magic number{" "}
+        <MathTex tex="n" />) of the space you&apos;re working in:
+      </P>
+
+      <div className="my-5 grid gap-2.5 sm:grid-cols-3 text-left text-[13px]">
+        <div className="rounded-xl border border-[#eceae7] bg-[#faf9f8] p-3.5">
+          <div className="font-mono text-[10.5px] uppercase tracking-wide text-[#8a847e]">
+            Regular vectors
+          </div>
           <div className="mt-1"><MathTex tex="\dim(\mathbb{R}^n) = n" /></div>
+          <p className="mt-1.5 text-[12px] leading-snug text-[#635d58]">
+            Just count the entries. <MathTex tex="\mathbb{R}^3" /> has dimension 3.
+          </p>
         </div>
-        <div className="rounded-xl border border-[#eceae7] bg-[#faf9f8] p-3">
-          <div className="font-mono text-[11px] text-[#8a847e]">Matrices</div>
+        <div className="rounded-xl border border-[#eceae7] bg-[#faf9f8] p-3.5">
+          <div className="font-mono text-[10.5px] uppercase tracking-wide text-[#8a847e]">
+            Matrices
+          </div>
           <div className="mt-1"><MathTex tex="\dim(M_{m\times n}) = mn" /></div>
+          <p className="mt-1.5 text-[12px] leading-snug text-[#635d58]">
+            Multiply rows × cols. A <MathTex tex="2\times 3" /> matrix has 6 slots, so dim = 6.
+          </p>
         </div>
-        <div className="rounded-xl border border-[#eceae7] bg-[#faf9f8] p-3">
-          <div className="font-mono text-[11px] text-[#8a847e]">Polynomials</div>
+        <div className="rounded-xl border border-[#eceae7] bg-[#faf9f8] p-3.5">
+          <div className="font-mono text-[10.5px] uppercase tracking-wide text-[#8a847e]">
+            Polynomials
+          </div>
           <div className="mt-1"><MathTex tex="\dim(\mathcal{P}_{\mathbb{R}}^n) = n+1" /></div>
+          <p className="mt-1.5 text-[12px] leading-snug text-[#635d58]">
+            Highest power + 1 (for the constant). <MathTex tex="ax^2+bx+c" /> has dim = 3.
+          </p>
         </div>
       </div>
 
-      <Callout variant="theorem" title="4 Golden Shortcuts when you already know dim(V) = n (C15)">
-        <ol className="list-decimal space-y-1 pl-5">
-          <li><strong>n independent vectors</strong> ⇒ automatically a basis (no need to check span).</li>
-          <li><strong>More than n vectors</strong> ⇒ automatically dependent (too many to avoid overlap).</li>
-          <li>Every <Term es="sistema generador">spanning set</Term> needs <strong>at least n vectors</strong>.</li>
-          <li><strong>n vectors that span V</strong> ⇒ automatically a basis (no need to check independence).</li>
-        </ol>
+      <Callout variant="theorem" title="The 4 Golden Shortcuts (The “Goldilocks” Rule)">
+        <p className="mb-2.5 text-[14.5px]">
+          Once you know the dimension is <MathTex tex="n" /> (say,{" "}
+          <MathTex tex="n = 3" /> for <MathTex tex="\mathbb{R}^3" />), you
+          don&apos;t have to do double the work on exams:
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong>Too few (<MathTex tex="< n" /> vectors):</strong> they can{" "}
+            <em>never</em> span the whole space — you simply don&apos;t have
+            enough building blocks.
+          </li>
+          <li>
+            <strong>Too many (<MathTex tex="> n" /> vectors):</strong> they
+            are <em>automatically dependent</em> — at least one vector is a
+            duplicate mix of the others.
+          </li>
+          <li>
+            <strong>Just right (<MathTex tex="= n" /> vectors) — 2-for-1 deal:</strong>{" "}
+            if <MathTex tex="n" /> vectors are independent, they automatically
+            span (so they&apos;re a basis). If <MathTex tex="n" /> vectors span,
+            they are automatically independent (basis!). You only ever check{" "}
+            <strong>one</strong> property.
+          </li>
+        </ul>
       </Callout>
 
-      <Callout variant="ojo" title="Double C16 trap that shows up in True/False">
-        <p className="mb-2">
-          <strong>1) Set ≠ Subspace it spans:</strong> in C16 Prob 5d, the set
-          of vectors in <MathTex tex="\mathbb{R}^3" /> with strictly positive
-          entries is NOT a subspace, yet it contains 3 l.i. vectors like{" "}
-          <MathTex tex="(1,1,1), (2,1,1), (1,2,1)" />, so its{" "}
-          <MathTex tex="\operatorname{span}" /> is all of <MathTex tex="\mathbb{R}^3" />.
-        </p>
-        <p>
-          <strong>2) Columns of A vs. Basis of C(A):</strong> the columns of{" "}
-          <MathTex tex="A" /> <em>always span</em> <MathTex tex="C(A)" />, but
-          they are <strong>not always a basis</strong> of <MathTex tex="C(A)" />{" "}
-          (they might be l.d.). Only the pivot columns form a basis.
-        </p>
+      <Callout variant="ojo" title="2 True/False traps that catch almost everyone">
+        <div className="space-y-3">
+          <p>
+            <strong>1) A set is NOT the same thing as its span:</strong> take
+            all vectors in <MathTex tex="\mathbb{R}^3" /> with strictly positive
+            numbers (<MathTex tex="x>0, y>0, z>0" />). That set is{" "}
+            <strong>not a subspace</strong> (it misses{" "}
+            <MathTex tex="(0,0,0)" /> and negatives). <em>However</em>, when you
+            take its <MathTex tex="\operatorname{span}" />, you are allowed to
+            multiply by negative numbers too — grab 3 independent positive
+            vectors like <MathTex tex="(1,1,1), (2,1,1), (1,2,1)" /> and their
+            combinations fill <strong>all of <MathTex tex="\mathbb{R}^3" /></strong>.
+          </p>
+          <p>
+            <strong>2) All columns of a matrix vs. a basis of its column space:</strong>{" "}
+            the combinations of a matrix&apos;s columns form its{" "}
+            <Term es="espacio columna">column space</Term> <MathTex tex="C(A)" />{" "}
+            (more on Day 3). Look at{" "}
+            <MathTex tex="A = \begin{pmatrix}1 & 2\\ 3 & 6\end{pmatrix}" />:
+            column 2 is just <MathTex tex="2 \times" /> column 1. Both columns
+            together still <em>span</em> the exact same line{" "}
+            <MathTex tex="C(A)" />, but they are <strong>not a basis</strong>{" "}
+            because column 2 is a duplicate — you drop duplicates and keep only
+            the independent (“pivot”) column{" "}
+            <MathTex tex="\begin{pmatrix}1\\ 3\end{pmatrix}" />.
+          </p>
+        </div>
       </Callout>
 
       <QuickCheck
@@ -159,13 +208,13 @@ export function Day2Content() {
             <Term es="base canónica">standard basis</Term> of{" "}
             <MathTex tex="\mathcal{P}_{\mathbb{R}}^2[x]" /> is{" "}
             <MathTex tex="\{x^2, x, 1\}" />, so its dimension is 3 (not 2). By
-            Rule 1 above, 3 independent vectors in a 3D space are automatically
-            a basis.
+            the “just right” 2-for-1 rule, 3 independent vectors in a 3D space
+            are automatically a basis.
           </>
         }
       />
 
-      <H2>3. Basis extension (C15) & exam problems</H2>
+      <H2>3. Basis extension & exam problems</H2>
       <P>
         Need to do a <Term es="ampliación de bases">basis extension</Term> —
         taking <MathTex tex="k" /> independent vectors and adding more until
