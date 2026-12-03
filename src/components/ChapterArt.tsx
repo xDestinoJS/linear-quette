@@ -316,16 +316,18 @@ export function ChapterHeroArtwork({
               <text x="42" y="102" textAnchor="middle" fontSize="10.5" fontFamily="monospace" fill="#64748B">[v]_Bc</text>
             </g>
 
-            <motion.g transform="translate(274, 30)" initial={false} animate={anim({ x: [0, 3, 0] })} transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}>
-              <polygon points="18,0 96,0 78,84 0,84" fill="#ECFDF5" stroke="#6EE7B7" strokeWidth="1.5" />
-              <line x1="44" y1="0" x2="26" y2="84" stroke="#A7F3D0" strokeWidth="1.2" />
-              <line x1="70" y1="0" x2="52" y2="84" stroke="#A7F3D0" strokeWidth="1.2" />
-              <line x1="12" y1="28" x2="90" y2="28" stroke="#A7F3D0" strokeWidth="1.2" />
-              <line x1="6" y1="56" x2="84" y2="56" stroke="#A7F3D0" strokeWidth="1.2" />
-              <line x1="20" y1="68" x2="68" y2="26" stroke="#059669" strokeWidth="2.4" strokeLinecap="round" />
-              <circle cx="68" cy="26" r="3" fill="#059669" />
-              <text x="48" y="102" textAnchor="middle" fontSize="10.5" fontFamily="monospace" fontWeight="600" fill="#047857">[v]_B&apos;</text>
-            </motion.g>
+            <g transform="translate(274, 30)">
+              <motion.g initial={false} animate={anim({ x: [0, 3, 0] })} transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}>
+                <polygon points="18,0 96,0 78,84 0,84" fill="#ECFDF5" stroke="#6EE7B7" strokeWidth="1.5" />
+                <line x1="44" y1="0" x2="26" y2="84" stroke="#A7F3D0" strokeWidth="1.2" />
+                <line x1="70" y1="0" x2="52" y2="84" stroke="#A7F3D0" strokeWidth="1.2" />
+                <line x1="12" y1="28" x2="90" y2="28" stroke="#A7F3D0" strokeWidth="1.2" />
+                <line x1="6" y1="56" x2="84" y2="56" stroke="#A7F3D0" strokeWidth="1.2" />
+                <line x1="20" y1="68" x2="68" y2="26" stroke="#059669" strokeWidth="2.4" strokeLinecap="round" />
+                <circle cx="68" cy="26" r="3" fill="#059669" />
+                <text x="48" y="102" textAnchor="middle" fontSize="10.5" fontFamily="monospace" fontWeight="600" fill="#047857">[v]_B&apos;</text>
+              </motion.g>
+            </g>
 
             <path d="M176 62C200 44 242 44 268 62" stroke="#10B981" strokeWidth="2" strokeDasharray="4 4" />
             <rect x="192" y="16" width="56" height="22" rx="11" fill="#ECFDF5" stroke="#6EE7B7" strokeWidth="1.2" />
@@ -351,12 +353,19 @@ export function ChapterHeroArtwork({
             <path d="M132 72H156M151 67L157 72L151 77" stroke="#F472B6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M284 72H308M303 67L309 72L303 77" stroke="#F472B6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
 
-            <motion.g transform="translate(316, 40)" initial={false} animate={anim({ skewX: [0, -14, 0] })} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}>
-              <polygon points="14,6 68,6 54,64 0,64" fill="#FCE7F3" stroke="#EC4899" strokeWidth="1.8" />
-              <line x1="0" y1="64" x2="54" y2="64" stroke="#DB2777" strokeWidth="2.4" strokeLinecap="round" />
-              <line x1="0" y1="64" x2="14" y2="6" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" />
-              <text x="34" y="82" textAnchor="middle" fontSize="10.5" fontFamily="monospace" fontWeight="600" fill="#BE185D">T(v)=Av</text>
-            </motion.g>
+            <g transform="translate(316, 40)">
+              <motion.g
+                initial={false}
+                animate={anim({ skewX: [0, -10, 0] })}
+                style={{ transformBox: "fill-box", transformOrigin: "center" }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <polygon points="14,6 68,6 54,64 0,64" fill="#FCE7F3" stroke="#EC4899" strokeWidth="1.8" />
+                <line x1="0" y1="64" x2="54" y2="64" stroke="#DB2777" strokeWidth="2.4" strokeLinecap="round" />
+                <line x1="0" y1="64" x2="14" y2="6" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" />
+                <text x="34" y="82" textAnchor="middle" fontSize="10.5" fontFamily="monospace" fontWeight="600" fill="#BE185D">T(v)=Av</text>
+              </motion.g>
+            </g>
           </svg>
         );
 
@@ -365,12 +374,12 @@ export function ChapterHeroArtwork({
         return (
           <svg viewBox="0 0 440 148" fill="none" className="h-full w-full overflow-visible" aria-hidden>
             <ellipse cx="114" cy="76" rx="46" ry="54" fill="#F5F3FF" stroke="#C4B5FD" strokeWidth="1.8" />
-            <text x="114" y="14" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fontWeight="600" fill="#6D28D9">Domain V</text>
+            <text x="114" y="14" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fontWeight="600" fill="#6D28D9">Input V</text>
             <ellipse cx="114" cy="96" rx="22" ry="16" fill="#FFE4E6" stroke="#FDA4AF" strokeWidth="1.4" />
             <text x="114" y="100" textAnchor="middle" fontSize="10" fontFamily="monospace" fontWeight="600" fill="#BE123C">ker T</text>
 
             <ellipse cx="326" cy="76" rx="46" ry="54" fill="#ECFDF5" stroke="#6EE7B7" strokeWidth="1.8" />
-            <text x="326" y="14" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fontWeight="600" fill="#047857">Codomain W</text>
+            <text x="326" y="14" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fontWeight="600" fill="#047857">Output W</text>
             <ellipse cx="326" cy="64" rx="26" ry="24" fill="#D1FAE5" stroke="#34D399" strokeWidth="1.4" />
             <text x="326" y="68" textAnchor="middle" fontSize="10" fontFamily="monospace" fontWeight="600" fill="#065F46">Im T</text>
             <circle cx="326" cy="106" r="5" fill="#E11D48" />
@@ -406,13 +415,23 @@ export function ChapterHeroArtwork({
             <circle cx="220" cy="78" r="54" fill="#FFF1F2" />
             <circle cx="220" cy="78" r="42" stroke="#FECDD3" strokeWidth="1.5" strokeDasharray="5 5" />
 
-            <motion.g initial={false} animate={anim({ y: [0, -5, 0], rotate: [-7, -5, -7] })} transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}>
+            <motion.g
+              initial={false}
+              animate={anim({ y: [0, -5, 0], rotate: [-7, -5, -7] })}
+              style={{ transformBox: "fill-box", transformOrigin: "center" }}
+              transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+            >
               <rect x="74" y="34" width="76" height="44" rx="12" fill="#FFFFFF" stroke="#FDA4AF" strokeWidth="1.5" />
               <text x="112" y="54" textAnchor="middle" fontSize="11" fontFamily="monospace" fontWeight="700" fill="#E11D48">T / F</text>
               <text x="112" y="69" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#9F1239">10 traps</text>
             </motion.g>
 
-            <motion.g initial={false} animate={anim({ y: [0, 5, 0], rotate: [6, 8, 6] })} transition={{ duration: 4.1, repeat: Infinity, ease: "easeInOut" }}>
+            <motion.g
+              initial={false}
+              animate={anim({ y: [0, 5, 0], rotate: [6, 8, 6] })}
+              style={{ transformBox: "fill-box", transformOrigin: "center" }}
+              transition={{ duration: 4.1, repeat: Infinity, ease: "easeInOut" }}
+            >
               <rect x="290" y="32" width="78" height="44" rx="12" fill="#FFFFFF" stroke="#FDA4AF" strokeWidth="1.5" />
               <text x="329" y="52" textAnchor="middle" fontSize="11" fontFamily="monospace" fontWeight="700" fill="#E11D48">DEC 10</text>
               <text x="329" y="67" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#9F1239">Taller 3</text>
