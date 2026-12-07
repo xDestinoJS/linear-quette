@@ -18,16 +18,16 @@ import { KernelImageLab } from "@/components/playgrounds/KernelImageLab";
 export function Day5Content() {
   return (
     <>
-      <H2>1. Change of basis for a linear map</H2>
+      <H2 id="1-change-of-basis-for-a-linear-map">1. Change of basis for a linear map</H2>
       <P>
-        The exact same transformation (say, a reflection or stretch) can look
-        messy in the standard grid, or super simple in a better-aligned basis.
-        If you already know the matrix{" "}
+        A reflection or stretch can look complicated in the standard grid, yet
+        become much cleaner if you align your basis with the transformation.
+        Suppose you already know the matrix{" "}
         <MathTex tex="A = M_{\mathcal{B}_V}^{\mathcal{B}_W}" /> of{" "}
         <MathTex tex="T : V \to W" /> in an “old” pair of bases (usually
-        standard), and want{" "}
+        standard), and you want the matrix{" "}
         <MathTex tex="A' = M_{\mathcal{B}'_V}^{\mathcal{B}'_W}" /> in a “new”
-        pair, you always have two routes:
+        pair. You can take two routes:
       </P>
       <ul className="my-3 space-y-1.5 pl-1 text-[15.5px] leading-[1.7] text-[#635d58]">
         <li className="flex items-start gap-2.5">
@@ -61,16 +61,15 @@ export function Day5Content() {
 
       <BlockCheckpoint id="d5-1" />
 
-      <H2>2. Kernel ker(T), Image Im(T) & Rank-Nullity</H2>
+      <H2 id="2-kernel-ker-t-image-im-t-rank-nullity">2. Kernel ker(T), Image Im(T) &amp; Rank-Nullity</H2>
       <P>
-        Two subspaces tell you almost everything about how a linear map{" "}
-        <MathTex tex="T" /> behaves: the{" "}
+        To understand how a linear map <MathTex tex="T" /> behaves, you look at
+        two subspaces: the{" "}
         <strong className="font-medium text-[#1a1817]"><Term es="núcleo">kernel</Term></strong>{" "}
-        (all inputs that get crushed to zero) and the{" "}
+        (all inputs that <MathTex tex="T" /> sends to zero) and the{" "}
         <strong className="font-medium text-[#1a1817]"><Term es="imagen">image</Term></strong>{" "}
-        (all outputs <MathTex tex="T" /> can actually reach). They&apos;re
-        literally the same idea as <MathTex tex="N(A)" /> and{" "}
-        <MathTex tex="C(A)" /> from Day 3 (
+        (all outputs that <MathTex tex="T" /> can reach). They match{" "}
+        <MathTex tex="N(A)" /> and <MathTex tex="C(A)" /> from Day 3 (
         <MathExplain id="ker-im">
           <MathTex tex="\ker(T),\; \operatorname{Im}(T)" />
         </MathExplain>
@@ -137,17 +136,17 @@ export function Day5Content() {
               <Term es="invertible">Invertible</Term> (reversible 1-to-1 match,
               only when <MathTex tex="\dim V = \dim W" />):
             </strong>{" "}
-            all 5 mean the exact same thing (
+            all 5 conditions mean the same thing (
             <MathExplain id="iff">
               <MathTex tex="\iff" />
             </MathExplain>
-            ) — injective ⇔ surjective ⇔{" "}
+            ): injective ⇔ surjective ⇔{" "}
             <Term es="biyectiva">bijective</Term> ⇔{" "}
             <MathTex tex="\ker(T)=\{0\}" /> ⇔{" "}
             <MathExplain id="det-nonzero">
               <MathTex tex="\det(A) \neq 0" />
             </MathExplain>
-            . Its undo map has matrix <MathTex tex="[T^{-1}] = A^{-1}" />.
+            . Its inverse map has matrix <MathTex tex="[T^{-1}] = A^{-1}" />.
           </li>
         </ul>
       </Callout>

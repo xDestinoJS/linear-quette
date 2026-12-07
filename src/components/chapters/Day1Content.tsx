@@ -18,18 +18,17 @@ import { SubspaceSpanLab } from "@/components/playgrounds/SubspaceSpanLab";
 export function Day1Content() {
   return (
     <>
-      <H2>1. The big idea: not just arrows in ℝⁿ</H2>
+      <H2 id="1-the-big-idea-not-just-arrows-in">1. What counts as a “vector” in this course?</H2>
       <P>
         A <strong className="font-medium text-[#1a1817]">vector space</strong>{" "}
-        is simply a collection of objects you can{" "}
-        <strong>add together</strong> and{" "}
+        is a collection of objects that you can <strong>add together</strong> and{" "}
         <strong>scale by real numbers</strong> (
         <MathExplain id="k-equals-r">
           <MathTex tex="K = \mathbb{R}" />
         </MathExplain>
-        ) without ever leaving the collection. In this course, a “vector”
-        doesn&apos;t have to be an arrow — on Taller 3, you&apos;ll work with
-        four concrete{" "}
+        ) without ever leaving the collection. In this course, a “vector” can
+        be more than an arrow on a graph. On Taller 3, you will work with four
+        concrete{" "}
         <Term es="espacios vectoriales">vector spaces</Term> (click any
         highlighted symbol for a quick visual):
       </P>
@@ -89,30 +88,30 @@ export function Day1Content() {
         .
       </P>
 
-      <H2>2. The fast 3-step subspace test</H2>
+      <H2 id="2-the-fast-3-step-subspace-test">2. The 3-step subspace test</H2>
       <P>
         A <strong className="font-medium text-[#1a1817]"><Term es="subespacio vectorial">subspace</Term></strong>{" "}
-        is a smaller, self-contained vector space living inside a bigger one —
-        like a flat sheet of paper passing through the origin inside 3D space.
-        If you pick any vectors on that sheet, add them together, or stretch and
-        flip them, you never leave the sheet.
+        is a smaller vector space living inside a bigger one. Picture a flat
+        sheet of paper that passes through the origin inside 3D space. If you
+        pick vectors on that sheet, add them together, or stretch and flip
+        them, the result never leaves the sheet.
       </P>
       <P>
         To prove a smaller set{" "}
         <MathExplain id="w-subset-v">
           <MathTex tex="W \subset V" />
         </MathExplain>{" "}
-        is a subspace, you don&apos;t have to re-check all the usual arithmetic
-        rules (they already work inside <MathTex tex="V" />). You only check
-        these 3 things:
+        is a subspace, you do not have to re-check all 8 arithmetic rules,
+        because those rules already hold inside <MathTex tex="V" />. You only
+        check these 3 things:
       </P>
 
       <Callout variant="recipe" title="The 3-step subspace test">
         <ol className="list-decimal space-y-1.5 pl-5">
           <li>
             <strong>Has zero (always check first):</strong> check that{" "}
-            <MathTex tex="0_V \in W" />. If zero isn&apos;t in there, you&apos;re
-            done — not a subspace.
+            <MathTex tex="0_V \in W" />. If zero is missing, you can stop right
+            away because <MathTex tex="W" /> cannot be a subspace.
           </li>
           <li>
             <strong>Stays inside when you add:</strong> pick any two vectors{" "}
@@ -191,25 +190,29 @@ export function Day1Content() {
 
       <BlockCheckpoint id="d1-2" />
 
-      <H2>3. Linear combinations & span</H2>
+      <H2 id="3-linear-combinations-span">3. Building vectors &amp; span (Linear combinations)</H2>
       <P>
         A <strong className="font-medium text-[#1a1817]"><Term es="combinación lineal">linear combination</Term></strong>{" "}
-        is just a recipe made from a few starting vectors: scale each ingredient{" "}
-        <MathTex tex="v_1, \dots, v_k" /> by some real numbers{" "}
+        is a recipe made from starting vectors. You multiply each starting
+        vector <MathTex tex="v_1, \dots, v_k" /> by some real number{" "}
         <MathTex tex="c_1, \dots, c_k" /> and add them up to build a target
         vector <MathTex tex="u" />:
       </P>
       <MathTex tex="c_1 v_1 + c_2 v_2 + \cdots + c_k v_k = u" block />
       <P>
-        In practice, this <strong>always</strong> turns into setting up a{" "}
+        When numbers get messy, you cannot guess those weights{" "}
+        <MathTex tex="c_1, \dots, c_k" /> in your head. So you turn the
+        equation into a{" "}
         <Term es="sistema de ecuaciones lineales (SEL)">system of equations</Term>{" "}
-        for the weights <MathTex tex="c_1, \dots, c_k" /> and using{" "}
-        <Term es="eliminación gaussiana">Gaussian elimination</Term> to see if
-        it has a solution (<Term es="compatible">consistent</Term>) or hits a
-        contradiction (<Term es="incompatible">inconsistent</Term>).
+        and run <Term es="eliminación gaussiana">Gaussian elimination</Term>. If
+        you find at least one solution, the system is{" "}
+        <Term es="compatible">consistent</Term>, which means you can build{" "}
+        <MathTex tex="u" />. If row reduction hits a contradiction (like{" "}
+        <MathTex tex="0 = 5" />), it is <Term es="incompatible">inconsistent</Term>,
+        which means <MathTex tex="u" /> is out of reach.
       </P>
       <P>
-        The set of <em>all</em> possible linear combinations of{" "}
+        The set of <em>all</em> vectors you can build out of{" "}
         <MathTex tex="v_1, \dots, v_k" /> is called their{" "}
         <strong className="font-medium text-[#1a1817]">
           <Term es="subespacio generado">span</Term>
@@ -218,9 +221,9 @@ export function Day1Content() {
         <MathExplain id="span">
           <MathTex tex="\operatorname{span}\{v_1, \dots, v_k\}" />
         </MathExplain>
-        . Handy fact: the span of <em>any</em> list of vectors is automatically
-        a subspace (setting all weights to 0 gives you zero, and adding or
-        scaling combinations just produces another combination).
+        . The span of any list of vectors always forms a valid subspace: setting
+        all weights to 0 gives you the zero vector, and adding or scaling two
+        recipes gives you another recipe using the same starting vectors.
       </P>
 
       <BlockCheckpoint id="d1-3" />

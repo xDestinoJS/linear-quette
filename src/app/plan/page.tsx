@@ -49,9 +49,9 @@ export default function PlanPage() {
             Your Flexible 6-Day Study Plan
           </h1>
           <p className="editorial-p mx-auto mt-2.5 max-w-[520px]">
-            No marathon cramming required. You have 9 days until{" "}
+            You do not need a marathon cram session. You have 9 days until{" "}
             <strong className="font-medium text-[#1a1817]">Thursday, December 10</strong>{" "}
-            to fit in 6 separate ~1-hour sessions on whichever days work best for you.
+            to fit in 6 separate ~1-hour blocks on whichever days work best for you.
           </p>
         </div>
 
@@ -93,16 +93,16 @@ export default function PlanPage() {
           </h2>
           <ul className="mt-3 space-y-2 text-[14.5px] leading-relaxed text-[#635d58]">
             <li>
-              <strong className="font-medium text-[#1a1817]">15 min — Intuition first:</strong>{" "}
-              read the notes and play with the interactive visual lab until the geometry makes total sense.
+              <strong className="font-medium text-[#1a1817]">15 min — Picture the idea first:</strong>{" "}
+              read the notes and move the sliders in the visual lab until the geometry feels clear.
             </li>
             <li>
-              <strong className="font-medium text-[#1a1817]">10 min — Recipes & traps:</strong>{" "}
-              pay close attention to the <span className="font-mono text-xs text-rose-700">EXAM TRAP</span> boxes (taken straight from your professor&apos;s slides).
+              <strong className="font-medium text-[#1a1817]">10 min — Recipes &amp; traps:</strong>{" "}
+              pay close attention to the <span className="font-mono text-xs text-rose-700">EXAM TRAP</span> boxes, because those come straight from your professor&apos;s slides.
             </li>
             <li>
-              <strong className="font-medium text-[#1a1817]">35 min — Pen & paper:</strong>{" "}
-              attempt every worked problem before opening the steps. If stuck, click “Show hint” first.
+              <strong className="font-medium text-[#1a1817]">35 min — Pen &amp; paper:</strong>{" "}
+              try every worked problem on your own before opening the steps. If you get stuck, check “Show hint” first.
             </li>
           </ul>
         </div>

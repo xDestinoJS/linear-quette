@@ -52,7 +52,7 @@ export default function HomePage() {
               />
             </div>
             <p className="hand-note mt-2 text-[20px]">
-              Six focused hours, zero cramming — linear algebra clicks once you can see it.
+              Six focused hours, no marathon cramming. Linear algebra starts making sense once you can see it move.
             </p>
           </div>
 

@@ -18,25 +18,25 @@ import { BasisRankLab } from "@/components/playgrounds/BasisRankLab";
 export function Day2Content() {
   return (
     <>
-      <H2>1. What linear independence actually measures</H2>
+      <H2 id="1-what-linear-independence-actually-measures">1. What linear independence actually measures</H2>
       <P>
         A set of vectors <MathTex tex="\{v_1, \dots, v_k\}" /> is{" "}
         <strong className="font-medium text-[#1a1817]">
           <Term es="linealmente independiente (l.i.)">linearly independent</Term>
         </strong>{" "}
-        when none of them is redundant — the only way to combine them into the
-        zero vector is to set every coefficient to zero:
+        when none of the vectors repeats what the others already do. That means
+        the only way to combine them into zero is to set every weight to zero:
       </P>
       <MathTex tex="c_1 v_1 + c_2 v_2 + \cdots + c_k v_k = 0 \implies c_1 = c_2 = \cdots = c_k = 0" block />
       <P>
-        If there&apos;s any other way to cancel out to zero (at least one{" "}
-        <MathTex tex="c_i \neq 0" />), then at least one vector is redundant —
-        they are{" "}
+        If there is another way to cancel out to zero (where at least one{" "}
+        <MathTex tex="c_i \neq 0" />), then you can solve for that vector in
+        terms of the others. That makes the set{" "}
         <strong className="font-medium text-[#1a1817]">
           <Term es="linealmente dependiente (l.d.)">linearly dependent</Term>
         </strong>
-        . Stack the vectors as columns of a matrix <MathTex tex="A" /> for fast
-        shortcuts:
+        . Put the vectors side by side as columns of a matrix <MathTex tex="A" />{" "}
+        to test this quickly:
       </P>
 
       <Callout variant="recipe" title="Fast exam shortcuts">
@@ -85,16 +85,16 @@ export function Day2Content() {
 
       <BlockCheckpoint id="d2-2" />
 
-      <H2>2. Basis, dimension & the 4 golden shortcuts</H2>
+      <H2 id="2-basis-dimension-the-4-golden-shortcuts">2. Basis, dimension &amp; the 4 golden shortcuts</H2>
       <P>
         Think of a{" "}
         <strong className="font-medium text-[#1a1817]"><Term es="base">basis</Term></strong>{" "}
-        <MathTex tex="\mathcal{B}" /> as the exact starter kit of LEGO bricks
-        you need to build an entire space: <strong>no duplicate bricks</strong>{" "}
-        (linearly independent) and <strong>enough variety to reach every corner</strong>{" "}
-        (<Term es="sistema generador">spanning set</Term>). The{" "}
+        <MathTex tex="\mathcal{B}" /> as the minimal toolkit you need to build an
+        entire space. You want <strong>no duplicate tools</strong> (linearly
+        independent) and <strong>enough reach to build every vector</strong> (
+        <Term es="sistema generador">spanning set</Term>). The{" "}
         <strong className="font-medium text-[#1a1817]">dimension</strong>{" "}
-        <MathTex tex="\dim(V)" /> is simply the exact number of bricks in that kit.
+        <MathTex tex="\dim(V)" /> counts how many vectors sit in that toolkit.
       </P>
 
       <P>
@@ -135,25 +135,25 @@ export function Day2Content() {
       <Callout variant="theorem" title="The 4 Golden Shortcuts (The “Goldilocks” Rule)">
         <p className="mb-2.5 text-[14.5px]">
           Once you know the dimension is <MathTex tex="n" /> (say,{" "}
-          <MathTex tex="n = 3" /> for <MathTex tex="\mathbb{R}^3" />), you
-          don&apos;t have to do double the work on exams:
+          <MathTex tex="n = 3" /> for <MathTex tex="\mathbb{R}^3" />), you can
+          save half the work on exams:
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Too few (<MathTex tex="< n" /> vectors):</strong> they can{" "}
-            <em>never</em> span the whole space — you simply don&apos;t have
-            enough building blocks.
+            <em>never</em> span the whole space, because you do not have enough
+            building blocks to reach every direction.
           </li>
           <li>
             <strong>Too many (<MathTex tex="> n" /> vectors):</strong> they
-            are <em>automatically dependent</em> — at least one vector is a
-            duplicate mix of the others.
+            must be <em>linearly dependent</em>, because at least one vector is
+            a blend of the others.
           </li>
           <li>
-            <strong>Just right (<MathTex tex="= n" /> vectors) — 2-for-1 deal:</strong>{" "}
-            if <MathTex tex="n" /> vectors are independent, they automatically
-            span (so they&apos;re a basis). If <MathTex tex="n" /> vectors span,
-            they are automatically independent (basis!). You only ever check{" "}
+            <strong>Just right (<MathTex tex="= n" /> vectors, 2-for-1 deal):</strong>{" "}
+            if <MathTex tex="n" /> vectors are independent, they also span the
+            space (so they form a basis). If <MathTex tex="n" /> vectors span,
+            they are also independent (basis!). You only need to check{" "}
             <strong>one</strong> property.
           </li>
         </ul>
@@ -214,14 +214,15 @@ export function Day2Content() {
         }
       />
 
-      <H2>3. Basis extension & exam problems</H2>
+      <H2 id="3-basis-extension-exam-problems">3. Basis extension &amp; exam problems</H2>
       <P>
-        Need to do a <Term es="ampliación de bases">basis extension</Term> —
-        taking <MathTex tex="k" /> independent vectors and adding more until
-        they fill all of <MathTex tex="\mathbb{R}^n" />? Just tack on simple
-        standard vectors (<MathTex tex="e_1, e_2, \dots, e_n" />) one by one,
-        checking that the <Term es="rango">rank</Term> goes up each time until
-        you hit <MathTex tex="n" /> (or the final square determinant is{" "}
+        Sometimes an exam asks you to do a{" "}
+        <Term es="ampliación de bases">basis extension</Term>, where you start
+        with <MathTex tex="k" /> independent vectors and add more until they
+        fill all of <MathTex tex="\mathbb{R}^n" />. Append simple standard
+        vectors (<MathTex tex="e_1, e_2, \dots, e_n" />) one at a time, and
+        verify that the <Term es="rango">rank</Term> goes up each time until you
+        reach <MathTex tex="n" /> (or until the final square determinant is{" "}
         <MathTex tex="\neq 0" />).
       </P>
 

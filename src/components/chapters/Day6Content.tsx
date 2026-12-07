@@ -97,16 +97,16 @@ export function Day6Content() {
 
       <BlockCheckpoint id="d6-1" />
 
-      <H2>2. True / False trap sprint (10 real class questions)</H2>
+      <H2 id="2-true-false-trap-sprint-10-real-class-questions">2. True / False trap sprint (10 real class questions)</H2>
       <P>
-        These come straight from the C15–C21 lecture slides — subtle statements
-        where one missing word flips the answer. Aim for 10/10 before starting
-        the timed mock:
+        These statements come straight from the C15–C21 lecture slides. Watch
+        closely for one missing condition that flips the answer from True to
+        False. Aim for 10/10 before starting the timed mock:
       </P>
 
       <VFDrill />
       <HandNote>
-        ↑ Missed any? Read the explanation closely — True/False traps are the easiest points to win (or lose) on a Taller.
+        ↑ Missed any? Read the explanation closely, because True/False questions are fast points to win or lose on a Taller.
       </HandNote>
 
       <BlockCheckpoint id="d6-2" />
@@ -308,10 +308,11 @@ export function Day6Content() {
 
       <Callout variant="note" title="One 10-second habit for Dec 10">
         Whenever you finish a change-of-basis or inverse problem,{" "}
-        <strong>always run a quick sanity check</strong>:{" "}
+        <strong>run one quick check</strong>:{" "}
         <MathTex tex="A \cdot A^{-1} = I" /> or{" "}
         <MathTex tex="P_{\mathcal{B}_c}^{\mathcal{B}} [u]_{\mathcal{B}_c} = [u]_{\mathcal{B}}" />.
-        That single habit catches almost every arithmetic slip under exam pressure.
+        Checking one vector catches almost every arithmetic slip under exam
+        pressure.
       </Callout>
 
       <BlockCheckpoint id="d6-4" />

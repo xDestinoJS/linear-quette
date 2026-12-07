@@ -18,9 +18,9 @@ import { ChangeOfBasisLab } from "@/components/playgrounds/ChangeOfBasisLab";
 export function Day3Content() {
   return (
     <>
-      <H2>1. The 4 fundamental subspaces of a matrix</H2>
+      <H2 id="1-the-4-fundamental-subspaces-of-a-matrix">1. The 4 fundamental subspaces of a matrix</H2>
       <P>
-        Think of any{" "}
+        Picture an{" "}
         <MathExplain id="four-subspaces">
           <MathTex tex="m \times n" />
         </MathExplain>{" "}
@@ -28,11 +28,11 @@ export function Day3Content() {
         <MathExplain id="rank-rg">
           <MathTex tex="r = \operatorname{rg}(A)" />
         </MathExplain>
-        ) as a machine that turns an input <MathTex tex="x" /> into an output{" "}
-        <MathTex tex="Ax" />. Almost every exam question about{" "}
-        <MathTex tex="Ax = b" /> asks two things — which outputs can the machine
-        reach (<MathTex tex="C(A)" />), and which inputs get crushed to zero (
-        <MathTex tex="N(A)" />), plus the same two questions for{" "}
+        ) as a machine that takes an input <MathTex tex="x" /> and outputs{" "}
+        <MathTex tex="Ax" />. When you solve <MathTex tex="Ax = b" />, you ask
+        two questions: which outputs can the machine reach (<MathTex tex="C(A)" />),
+        and which inputs get sent to zero (<MathTex tex="N(A)" />)? The other
+        two subspaces ask the same two questions for the transpose{" "}
         <MathTex tex="A^T" />:
       </P>
 
@@ -126,17 +126,17 @@ export function Day3Content() {
 
       <BlockCheckpoint id="d3-2" />
 
-      <H2>3. Coordinates & Change-of-Basis Matrix</H2>
+      <H2 id="3-coordinates-change-of-basis-matrix">3. Coordinates &amp; Change-of-Basis Matrix</H2>
       <P>
-        The exact same arrow in space can have different coordinates depending
-        on which basis grid you measure it with (like describing the same
-        distance in kilometers vs. miles). A{" "}
-        <Term es="matriz de cambio de base">change-of-basis matrix</Term> is
-        simply the converter between two grids.
+        The same arrow in space gets different coordinate numbers depending on
+        which basis grid you measure it with. It works like measuring the same
+        road in kilometers versus miles. A{" "}
+        <Term es="matriz de cambio de base">change-of-basis matrix</Term>{" "}
+        converts coordinates from one grid to the other.
       </P>
       <P>
-        Watch Prof. León&apos;s subscript/superscript convention closely — half
-        of all inversion mistakes happen right here.{" "}
+        Pay close attention to Prof. León&apos;s subscript and superscript order,
+        because half of all inversion mistakes happen here.{" "}
         <MathExplain id="change-of-basis-p">
           <MathTex tex="P_{\mathcal{B}'}^{\mathcal{B}}" />
         </MathExplain>{" "}
@@ -149,22 +149,24 @@ export function Day3Content() {
       </P>
       <MathTex tex="[w]_{\mathcal{B}} = P_{\mathcal{B}'}^{\mathcal{B}}\, [w]_{\mathcal{B}'}" block />
 
-      <Callout variant="recipe" title="How to build P without ever guessing the direction">
+      <Callout variant="recipe" title="How to build P without guessing the direction">
         <p className="mb-2">
           Column <MathTex tex="j" /> of{" "}
-          <MathTex tex="P_{\mathcal{B}'}^{\mathcal{B}}" /> is the{" "}
-          <Term es="coordenadas">coordinate</Term> vector of{" "}
-          <MathTex tex="v'_j \in \mathcal{B}'" /> expressed in the target basis{" "}
+          <MathTex tex="P_{\mathcal{B}'}^{\mathcal{B}}" /> holds the{" "}
+          <Term es="coordenadas">coordinates</Term> of{" "}
+          <MathTex tex="v'_j \in \mathcal{B}'" /> written in the target basis{" "}
           <MathTex tex="\mathcal{B}" />.
         </p>
         <ul className="list-disc space-y-1 pl-5">
           <li>
             <strong>From <MathTex tex="\mathcal{B}'" /> to the <Term es="base canónica">standard basis</Term> <MathTex tex="\mathcal{B}_c" />:</strong>{" "}
-            <MathTex tex="P_{\mathcal{B}'}^{\mathcal{B}_c}" /> is free — just
-            drop the vectors of <MathTex tex="\mathcal{B}'" /> in as columns.
+            you can build <MathTex tex="P_{\mathcal{B}'}^{\mathcal{B}_c}" /> right
+            away by placing the vectors of <MathTex tex="\mathcal{B}'" /> in as
+            columns.
           </li>
           <li>
             <strong>From <MathTex tex="\mathcal{B}_c" /> to <MathTex tex="\mathcal{B}'" />:</strong>{" "}
+            invert that matrix to get{" "}
             <MathTex tex="P_{\mathcal{B}_c}^{\mathcal{B}'} = \left(P_{\mathcal{B}'}^{\mathcal{B}_c}\right)^{-1}" />{" "}
             (or solve directly for each standard vector <MathTex tex="[e_j]_{\mathcal{B}'}" />).
           </li>
@@ -173,7 +175,7 @@ export function Day3Content() {
 
       <ChangeOfBasisLab />
       <HandNote>
-        ↑ Toggle the “Grid” button above: the physical black arrow v never moves — only its coordinates change.
+        ↑ Toggle “Grid” above: the black arrow v stays still, and only its coordinate numbers change.
       </HandNote>
 
       <QuickCheck

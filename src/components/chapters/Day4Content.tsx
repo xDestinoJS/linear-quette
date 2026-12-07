@@ -18,37 +18,37 @@ import { MatrixTransformLab } from "@/components/playgrounds/MatrixTransformLab"
 export function Day4Content() {
   return (
     <>
-      <H2>1. What makes a function linear?</H2>
+      <H2 id="1-what-makes-a-function-linear">1. What makes a function linear?</H2>
       <P>
         A <strong className="font-medium text-[#1a1817]"><Term es="transformación lineal / aplicación lineal">linear transformation</Term></strong>{" "}
         <MathExplain id="linear-map-t">
           <MathTex tex="T : V \to W" />
         </MathExplain>{" "}
-        is a function that moves or reshapes vectors without bending lines or
-        moving the origin — think rotations, reflections, stretching, or casting
-        a 3D shadow onto a 2D floor. Formally, it just means the function plays
-        nicely with addition and scaling:
+        is a function that moves or reshapes vectors without bending straight
+        lines or moving the origin. Examples include rotations, reflections,
+        stretches, or projecting a 3D point onto a 2D floor. In algebra, it
+        means that the function respects adding and scaling:
       </P>
       <MathTex tex="1)\; T(u + v) = T(u) + T(v) \qquad \text{and} \qquad 2)\; T(\alpha u) = \alpha T(u)" block />
       <P>
-        Geometrically in <MathTex tex="\mathbb{R}^2" />, a linear map obeys two simple visual rules:
+        On a 2D grid, a linear map obeys two visual rules:
       </P>
       <ul className="my-3 space-y-1.5 pl-1 text-[15.5px] leading-[1.7] text-[#635d58]">
         <li className="flex items-start gap-2.5">
           <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DB2777]" />
-          <span>The origin stays pinned (<MathTex tex="T(0) = 0" /> — no translations).</span>
+          <span>The origin stays fixed (<MathTex tex="T(0) = 0" />, so no shifts or translations).</span>
         </li>
         <li className="flex items-start gap-2.5">
           <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DB2777]" />
-          <span>Straight parallel grid lines stay straight and evenly spaced (no bending or squaring).</span>
+          <span>Parallel grid lines stay straight and evenly spaced, with no curves or squaring.</span>
         </li>
       </ul>
 
       <Callout variant="ojo" title="The #1 Linearity Trap: T(0) = 0 only proves failure, not success">
         <p className="mb-1.5">
-          • If <MathTex tex="T(0) \neq 0" /> (e.g. <MathTex tex="F(x)=(x,2)" />{" "}
-          or <MathTex tex="T(x,y)=(0,1)" />), you can <strong>immediately</strong>{" "}
-          stop — it is NOT linear.
+          • If <MathTex tex="T(0) \neq 0" /> (for example <MathTex tex="F(x)=(x,2)" />{" "}
+          or <MathTex tex="T(x,y)=(0,1)" />), you can stop right away because it
+          is <strong>not</strong> linear.
         </p>
         <p>
           • <strong>Careful:</strong> <MathTex tex="T(0)=0" /> alone does{" "}
@@ -62,27 +62,26 @@ export function Day4Content() {
 
       <BlockCheckpoint id="d4-1" />
 
-      <H2>2. Seeing matrices as motion</H2>
+      <H2 id="2-seeing-matrices-as-motion">2. Seeing matrices as motion</H2>
       <P>
-        Here&apos;s the magic link between functions and matrices:{" "}
-        <strong>every linear transformation</strong> from an{" "}
-        <MathTex tex="n" />-dimensional space to an <MathTex tex="m" />-dimensional
-        space can be written as one unique <MathTex tex="m \times n" /> matrix
-        (once you pick bases).
+        Every linear transformation from an <MathTex tex="n" />-dimensional
+        space to an <MathTex tex="m" />-dimensional space can be written as one{" "}
+        <MathTex tex="m \times n" /> matrix once you pick your input and output
+        bases.
       </P>
       <P>
-        In the <Term es="base canónica">standard basis</Term>, reading a matrix
-        is effortless:{" "}
+        In the <Term es="base canónica">standard basis</Term>, you can read a
+        2×2 matrix directly:{" "}
         <strong className="font-medium text-[#1a1817]">
-          column 1 is where <MathTex tex="e_1 = (1,0)" /> lands, and column 2 is
-          where <MathTex tex="e_2 = (0,1)" /> lands
+          column 1 shows where <MathTex tex="e_1 = (1,0)" /> lands, and column 2
+          shows where <MathTex tex="e_2 = (0,1)" /> lands
         </strong>
-        . Try the exact examples from class below:
+        . Try the presets from class below:
       </P>
 
       <MatrixTransformLab />
       <HandNote>
-        ↑ Hit “Animate I → A” on the Shear and Rotation presets — once you watch e₁ and e₂ move, matrix columns click immediately.
+        ↑ Hit “Animate I → A” on Shear and Rotation. Watching e₁ and e₂ move makes matrix columns make sense.
       </HandNote>
 
       <BlockCheckpoint id="d4-2" />
