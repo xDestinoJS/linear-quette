@@ -61,20 +61,22 @@ export function Day5Content() {
 
       <BlockCheckpoint id="d5-1" />
 
-      <H2 id="2-kernel-ker-t-image-im-t-rank-nullity">2. Which inputs crush to zero, and which outputs exist? (Kernel, Image &amp; Rank-Nullity)</H2>
+      <H2 id="2-kernel-ker-t-image-im-t-rank-nullity">2. Which inputs map to zero, and which outputs exist? (Kernel, Image &amp; Rank-Nullity)</H2>
       <P>
-        Take a 2-by-2 projection matrix{" "}
+        Take the 2-by-2 projection matrix{" "}
         <MathTex tex="A = \begin{pmatrix}1 & 0\\ 0 & 0\end{pmatrix}" />. It sends
-        every horizontal vector <MathTex tex="(x, 0)" /> to itself and flattens
-        every vertical vector <MathTex tex="(0, y)" /> to zero.
+        every horizontal vector <MathTex tex="(x, 0)" /> to itself and maps
+        every vertical vector <MathTex tex="(0, y)" /> to{" "}
+        <MathTex tex="(0, 0)" />. So for this <MathTex tex="A" />, the{" "}
+        <strong className="font-medium text-[#1a1817]"><Term es="núcleo">kernel</Term></strong>{" "}
+        (all input vectors that map to zero, <MathTex tex="T(v) = 0" />) is the
+        y-axis, and the{" "}
+        <strong className="font-medium text-[#1a1817]"><Term es="imagen">image</Term></strong>{" "}
+        (all reachable outputs) is the x-axis.
       </P>
       <P>
-        Two subspaces describe every linear map <MathTex tex="T" />:{" "}
-        <strong className="font-medium text-[#1a1817]"><Term es="núcleo">kernel</Term></strong>{" "}
-        means all inputs crushed to zero (<MathTex tex="T(v) = 0" />), and{" "}
-        <strong className="font-medium text-[#1a1817]"><Term es="imagen">image</Term></strong>{" "}
-        means all outputs that <MathTex tex="T" /> can reach. They match{" "}
-        <MathTex tex="N(A)" /> and <MathTex tex="C(A)" /> from Day 3, while{" "}
+        Those two subspaces match <MathTex tex="N(A)" /> and{" "}
+        <MathTex tex="C(A)" /> from Day 3, while{" "}
         <Term es="rango">rank</Term> counts the dimension of the surviving image{" "}
         (how many independent output directions survive):
       </P>
@@ -85,7 +87,7 @@ export function Day5Content() {
             Kernel · ker(T) ⊂ V
           </div>
           <div className="mt-1.5 text-[14.5px] leading-relaxed text-[#4c4743]">
-            Inputs that get crushed to zero: <MathTex tex="T(v) = 0_W" />.
+            Input vectors that map to zero: <MathTex tex="T(v) = 0_W" />.
             Find it by solving{" "}
             <Term es="sistema homogéneo">the zero system</Term>{" "}
             <MathTex tex="Ax = 0" />.
@@ -124,8 +126,8 @@ export function Day5Content() {
             <MathTex tex="\ker(T) = \{0\} \iff \dim(\ker T) = 0 \iff \operatorname{rg}(A) = \dim(V)" />.{" "}
             <span className="text-rose-700">
               Impossible if <MathTex tex="n > m" /> (e.g.{" "}
-              <MathTex tex="\mathbb{R}^3 \to \mathbb{R}^2" /> always crushes at
-              least one direction).
+              <MathTex tex="\mathbb{R}^3 \to \mathbb{R}^2" /> always sends at
+              least one nonzero direction to zero).
             </span>
           </li>
           <li>

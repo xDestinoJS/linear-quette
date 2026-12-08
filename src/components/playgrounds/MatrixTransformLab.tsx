@@ -35,7 +35,7 @@ const PRESETS: MatrixPreset[] = [
     id: "proj",
     label: "Projection (collapse)",
     m: [1, 0, 0, 0],
-    desc: "T(x,y) = (x, 0): squashes the whole plane onto the X-axis. det(A) = 0 ⇒ NOT invertible.",
+    desc: "T(x,y) = (x, 0): sends every point (x, y) straight onto the X-axis (y becomes 0). det(A) = 0 ⇒ NOT invertible.",
   },
   {
     id: "swap",

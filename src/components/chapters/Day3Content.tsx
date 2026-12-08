@@ -20,25 +20,31 @@ export function Day3Content() {
     <>
       <H2 id="1-the-4-fundamental-subspaces-of-a-matrix">1. The 4 fundamental subspaces of a matrix</H2>
       <P>
-        Take a{" "}
-        <MathExplain id="four-subspaces">
-          <MathTex tex="m \times n" />
-        </MathExplain>{" "}
-        matrix <MathTex tex="A" />, such as a 2-by-3 matrix{" "}
-        <MathTex tex="\begin{pmatrix}1 & 2 & 0\\ 0 & 0 & 1\end{pmatrix}" />{" "}
-        with <Term es="rango">rank</Term>{" "}
+        Start with the 2-by-3 matrix{" "}
+        <MathTex tex="A = \begin{pmatrix}1 & 2 & 0\\ 0 & 0 & 1\end{pmatrix}" />{" "}
+        (2 rows, 3 columns, and{" "}
+        <Term es="rango">rank</Term>{" "}
         <MathExplain id="rank-rg">
           <MathTex tex="r = \operatorname{rg}(A) = 2" />
         </MathExplain>{" "}
-        (two independent columns). Multiply <MathTex tex="A" /> by an input{" "}
-        <MathTex tex="x" /> to produce an output <MathTex tex="Ax" />.
+        because columns 1 and 3 are independent). Multiplying <MathTex tex="A" />{" "}
+        by an input <MathTex tex="x = (x_1, x_2, x_3)" /> produces{" "}
+        <MathTex tex="Ax = (x_1 + 2x_2,\; x_3)" />.
       </P>
       <P>
-        Solving <MathTex tex="Ax = b" /> asks two direct questions: which
-        outputs <MathTex tex="Ax" /> can reach (<MathTex tex="C(A)" />), and
-        which inputs get crushed to zero (<MathTex tex="N(A)" />). The transpose{" "}
-        <MathTex tex="A^T" /> asks the exact same two questions with rows and
-        columns swapped:
+        Solving <MathTex tex="Ax = b" /> asks two direct questions about that
+        product. First, which 2-entry outputs <MathTex tex="Ax" /> can reach
+        (all of <MathTex tex="\mathbb{R}^2" />, spanned by columns 1 and 3).
+      </P>
+      <P>
+        Second, which 3-entry inputs <MathTex tex="x" /> produce{" "}
+        <MathTex tex="Ax = (0, 0)" />. Setting{" "}
+        <MathTex tex="x_1 + 2x_2 = 0" /> and <MathTex tex="x_3 = 0" /> gives
+        multiples of <MathTex tex="(-2, 1, 0)" />.
+      </P>
+      <P>
+        Turning rows into columns gives the 3-by-2 transpose{" "}
+        <MathTex tex="A^T" />, which asks the same two questions for the 2 rows:
       </P>
 
       <div className="my-5 overflow-hidden rounded-2xl border border-[#eceae7]">

@@ -28,7 +28,7 @@ function stripJsxToParagraphs(source) {
 
   const chunks = [];
   for (const m of text.matchAll(
-    /<(?:P|HandNote|p|li|td)\b[^>]*>([\s\S]*?)<\/(?:P|HandNote|p|li|td)>/g
+    /<(?:P|HandNote|H2|p|li|td)\b[^>]*>([\s\S]*?)<\/(?:P|HandNote|H2|p|li|td)>/g
   )) {
     const inner = m[1]
       .replace(/<[^>]+>/g, " ")
@@ -76,7 +76,7 @@ function cleanPropText(rawProp) {
 let totalIssues = 0;
 let totalHintLeaks = 0;
 
-console.log("=== STUDY-APP (LINEAR-QUETTE) CHAPTER AUDIT (CRAMMY WRITER v4.3) ===\n");
+console.log("=== STUDY-APP (LINEAR-QUETTE) CHAPTER AUDIT (CRAMMY WRITER v4.3.1) ===\n");
 
 for (const file of files) {
   const full = path.join(chaptersDir, file);

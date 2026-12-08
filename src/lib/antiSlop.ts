@@ -107,6 +107,11 @@ export const HIDDEN_MEANING_IDIOMS: { pattern: RegExp; label: string; tip: strin
     label: "pull out",
     tip: 'Say the literal algebra step (e.g. "factor y and z in front of their own vectors").',
   },
+  {
+    pattern: /\b(?:crush(?:ed|es|ing)?|squash(?:ed|es|ing)?)\b|\b(?:kill(?:ed|s|ing)?|destroy(?:ed|s|ing)?)\s+(?:to\s+(?:0|zero)|the\s+(?:vector|direction|dimension|area|plane)|a\s+direction)\b/gi,
+    label: "vague action metaphor (crushed / squashed)",
+    tip: 'State the literal mathematical result instead (e.g. "produces Ax = 0", "maps to zero", or "outputs (x, 0)").',
+  },
 ];
 
 export const JARGON_GLOSS_HINTS: Record<string, string> = {
@@ -155,15 +160,16 @@ const SIMPLE_COORD_ASSIGN_RE = /^[a-zA-Z0-9_\\{}\s]+\s*=\s*\([^)]*\d[^)]*\)$/;
 const NON_EQUATION_MATH_SPAN_RE =
   /^(?:-?\d+(?:\.\d+)?|\(\s*-?\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)+\s*\)(?:\s*\\(?:in|notin)\s*[A-Za-z0-9_\\{}^]+)?|\d+\s*\\times\s*\d+|M_\{?[a-zA-Z0-9\s\\times]+\}?(?:\([^)]*\))?|\\begin\{[bpv]?matrix\}[\d\s&\\\-.,]+\\end\{[bpv]?matrix\})$/;
 
-export const ANTI_SLOP_SYSTEM_BLOCK = `CRAMMY WRITER v4.3 — PEDAGOGY, GROUNDING & ANTI-SLOP RULES (CRITICAL):
+export const ANTI_SLOP_SYSTEM_BLOCK = `CRAMMY WRITER v4.3.1 — PEDAGOGY, GROUNDING & ANTI-SLOP RULES (CRITICAL):
 - Priority order: 1) Mathematical & factual accuracy, 2) Clarity for a tired first-time reader, 3) Tight, natural human voice.
 - CONCISE BUDGET (180-260 WORDS PER CONCEPT, 2-3 SENTENCES PER PARAGRAPH): Every sentence must carry new meaning. Cut repetitive restatements, throat-clearing, and motivational closings.
+- CARRY EVERY EXAMPLE THROUGH (ZERO DRIVE-BY EXAMPLES): Whenever you introduce a concrete matrix, vector, or equation as an example, you MUST compute with that exact example in the very next 1-2 sentences (showing its product, output, or null-space check). Never drop a concrete matrix in sentence 1 and abandon it, and never jam an abstract shape ("m x n") and a concrete shape ("2-by-3") into the same noun phrase.
 - SLOW TERM RAMP & NAME MOTIVATION (EARN EVERY EXAM WORD — Bai et al. §4): Keep every official exam term so the student recognizes it on exam day, but NEVER front-load 2+ formal terms in paragraph 1. Start with one concrete problem with real numbers, show what happens in plain words, then name ONE official term right after the reader sees what it does. When a term's name sounds arbitrary (like "characteristic equation", "determinant", or "eigenspace"), briefly explain WHY it has that name or what job it does (e.g. "called the characteristic equation because it acts as the matrix's fingerprint, locking in its exact stretch factors").
 - MEANING BEFORE MECHANICS: Derive WHY a formula or step must hold (e.g. geometry of a missing 3x3 square, or why a collapsed matrix has 0 area) so the rule feels inevitable, not like an arbitrary recipe.
 - 1 ALGEBRAIC IDEA PER PARAGRAPH & TAGGED STACKS (ZERO SYMBOL WALLS): Give each algebraic leap (like inserting the identity matrix I, OR setting det = 0) its OWN short 2-sentence paragraph with at most 2-3 inline equations per prose line. Never jam 4+ equations into one paragraph, and NEVER dump 2+ bare equations in a row without telling the reader where the first line came from and what each step does. Put multi-step algebra on short separate lines where EVERY line carries a 2-to-5 word action tag in brackets (e.g. "$(2 - \\lambda)(2 - \\lambda) - 1 = 0$ [area formula $ad - bc = 0$]", "$\\lambda^2 - 4\\lambda + 3 = 0$ [expand brackets]", "$(\\lambda - 3)(\\lambda - 1) = 0$ [factor to isolate $\\lambda$]").
 - CONCRETE MICRO-EXAMPLE ON EVERY DEFINITION: Never define spatial objects with pure variables alone (like "m rows and n columns")—attach a tiny concrete numeric example right in the line (e.g. "2-by-2 grids like [[1, 0], [0, 2]]").
 - VISUAL / GRAPH ANCHOR (KEEP GEOMETRY ALIVE): Whenever a topic involves space, curves, area, vectors, transformations, or distributions, include ONE concise inline visual cue (15-25 words) in the format "[GRAPH: ...]" naming the exact 2-3 plotted objects, axes, and what visually happens right before the algebra. Never tell the student to "picture", "imagine", or "visualize" in their head.
-- LITERAL ACTIONS ONLY: Never write "read off", "falls right out", "by inspection", "vanishes", or "hence". State the literal step on the page.
+- LITERAL MATH OUTCOMES ONLY (NO VAGUE METAPHORS): Never write "crushed to zero", "squashed", "killed", "destroyed", "read off", "falls right out", "by inspection", "vanishes", or "hence". State the literal mathematical step or result ("produces Ax = 0", "maps to zero", "outputs (x, 0)").
 - PLAIN HEADINGS FIRST: Write headings in plain English naming the concrete idea, with the official term in parentheses (e.g. "Why adding (b/2)^2 finishes a broken square (Completing the Square)").
 - ACTIONABILITY OVER CHEERLEADING TONE (Bai et al., 2026, r = -0.49): Start directly with the concept. Zero filler openers ("Great question!", "Let's dive in"), zero mid-text praise ("Great effort!", "You're almost there!", "Good intuition"), zero cutesy metaphors, zero forced jokes, and zero robotic check-ins ("Has that become clearer?").
 - CLEAN VOICE: Never use em dashes (—), binary contrast clichés ("not just X, it's Y"), inanimate human verbs ("this theorem dictates..."), dismissive words ("simply", "effortlessly", "trivial", "piece of cake"), or stock AI buzzwords (delve, tapestry, testament, seamless, crucial, pivotal, landscape, foster, leverage, unpack, myriad, paramount, holistic, nuance, elevate, unlock, cornerstone).
