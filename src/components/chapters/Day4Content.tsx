@@ -31,6 +31,16 @@ export function Day4Content() {
       </P>
       <MathTex tex="1)\; T(u + v) = T(u) + T(v) \qquad \text{and} \qquad 2)\; T(\alpha u) = \alpha T(u)" block />
       <P>
+        Slides (C21) also merge both checks into a <strong>1-step rule</strong>:{" "}
+        <MathTex tex="T(\alpha u + v) = \alpha T(u) + T(v)" />. Watch for four
+        morphism names on exams. Any linear map in <MathTex tex="\mathcal{L}(V,W)" />{" "}
+        is a <Term es="homomorfismo">homomorphism</Term>, and when{" "}
+        <MathTex tex="V=W" /> it is an <Term es="endomorfismo">endomorphism</Term>{" "}
+        (<MathTex tex="\mathcal{L}(V)" />). A bijective linear map is an{" "}
+        <Term es="isomorfismo">isomorphism</Term>, and a bijective endomorphism
+        is an <Term es="automorfismo">automorphism</Term>.
+      </P>
+      <P>
         On a 2D grid, a linear map obeys two visual rules:
       </P>
       <ul className="my-3 space-y-1.5 pl-1 text-[15.5px] leading-[1.7] text-[#635d58]">
@@ -54,11 +64,36 @@ export function Day4Content() {
           • <strong>Careful:</strong> <MathTex tex="T(0)=0" /> alone does{" "}
           <strong>not prove</strong> linearity. Counterexample:{" "}
           <MathTex tex="T(x,y) = (x^2+y^2, x)" /> sends{" "}
-          <MathTex tex="(0,0)" /> to <MathTex tex="(0,0)" />, yet fails{" "}
-          <MathTex tex="T(u+v)=T(u)+T(v)" /> because of the squared terms (try{" "}
-          <MathTex tex="u = v = (1,0)" />: <MathTex tex="T(2,0)=(4,2) \neq (2,2) = T(1,0)+T(1,0)" />).
+          <MathTex tex="(0,0)" /> to <MathTex tex="(0,0)" />, yet the squared
+          terms break additivity. For <MathTex tex="u = (1, 0)" />,{" "}
+          <MathTex tex="T(2u) = (4, 2)" />, while{" "}
+          <MathTex tex="2T(u) = (2, 2)" /> (not equal).
         </p>
       </Callout>
+
+      <div className="my-5 rounded-2xl border border-[#eceae7] bg-[#faf9f8] p-4">
+        <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-[#7c7670]">
+          Visual contrast · Linear grid vs. curved nonlinear map
+        </div>
+        <svg viewBox="0 0 600 130" className="w-full max-w-[580px] mx-auto block" role="img" aria-label="Linear map keeps parallel lines straight and spaced evenly; nonlinear map (x^2+y^2, x) bends grid lines into curves">
+          {/* Left: Linear sheared straight grid */}
+          <rect x="20" y="14" width="245" height="96" rx="6" fill="#ffffff" stroke="#eceae7" />
+          <line x1="50" y1="95" x2="90" y2="25" stroke="#059669" strokeWidth="1.5" />
+          <line x1="100" y1="95" x2="140" y2="25" stroke="#059669" strokeWidth="1.5" />
+          <line x1="150" y1="95" x2="190" y2="25" stroke="#059669" strokeWidth="1.5" />
+          <line x1="40" y1="78" x2="230" y2="78" stroke="#059669" strokeWidth="1.5" />
+          <line x1="55" y1="50" x2="245" y2="50" stroke="#059669" strokeWidth="1.5" />
+          <text x="142" y="124" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#047857" fontFamily="monospace">Linear: parallel lines stay straight</text>
+
+          {/* Right: Nonlinear curved grid */}
+          <rect x="335" y="14" width="245" height="96" rx="6" fill="#ffffff" stroke="#eceae7" />
+          <path d="M 365 95 Q 420 65 440 22" fill="none" stroke="#be123c" strokeWidth="1.6" />
+          <path d="M 410 95 Q 465 55 495 22" fill="none" stroke="#be123c" strokeWidth="1.6" />
+          <path d="M 455 95 Q 515 45 550 22" fill="none" stroke="#be123c" strokeWidth="1.6" />
+          <path d="M 355 82 Q 455 68 555 42" fill="none" stroke="#be123c" strokeWidth="1.6" />
+          <text x="458" y="124" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#be123c" fontFamily="monospace">Nonlinear (x²): bends grid &amp; scales wrong</text>
+        </svg>
+      </div>
 
       <BlockCheckpoint id="d4-1" />
 
@@ -67,11 +102,14 @@ export function Day4Content() {
         Every linear transformation from an <MathTex tex="n" />-dimensional
         space to an <MathTex tex="m" />-dimensional space can be written as one{" "}
         <MathTex tex="m \times n" /> matrix once you pick your input and output
-        bases.
+        bases. Two common formulas from C18 are{" "}
+        <Term es="dilatación / escalado">scaling</Term> <MathTex tex="cI" /> and
+        general angle rotation{" "}
+        <MathTex tex="R(\theta) = \begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}" />.
       </P>
       <P>
-        In the <Term es="base canónica">standard basis</Term>, you can read a
-        2×2 matrix directly:{" "}
+        In the <Term es="base canónica">standard basis</Term>, each column of a
+        2×2 matrix records an output directly:{" "}
         <strong className="font-medium text-[#1a1817]">
           column 1 shows where <MathTex tex="e_1 = (1,0)" /> lands, and column 2
           shows where <MathTex tex="e_2 = (0,1)" /> lands
@@ -233,7 +271,7 @@ export function Day4Content() {
             <MathTex tex="T\begin{pmatrix}a\\b\end{pmatrix} = 2at^2 + (a+b)t + 3b" />.
           </>
         }
-        hint="Plug (1,1) and (1,-1) into T, read coefficients in order (t², t, 1), and write them as columns."
+        hint="Plug (1,1) and (1,-1) into T, list coefficients in order (t², t, 1), and write them as columns."
         steps={[
           {
             title: "Image of 1st basis vector (1, 1)",
@@ -257,6 +295,76 @@ export function Day4Content() {
       />
 
       <WorkedProblem
+        id="d4-listado-8c"
+        source="TL Sheet · #8c"
+        title="Matrix of T : P² → P³ multiplying polynomials by t"
+        prompt={
+          <>
+            Find the matrix of{" "}
+            <MathTex tex="T : \mathcal{P}_{\mathbb{R}}^2 \to \mathcal{P}_{\mathbb{R}}^3" />{" "}
+            defined by <MathTex tex="T(at^2 + bt + c) = t(at^2 + bt + c)" />{" "}
+            relative to <MathTex tex="\mathcal{B} = \{t^2, t, 1\}" /> and{" "}
+            <MathTex tex="\mathcal{C} = \{t^3, t^2, t, 1\}" />.
+          </>
+        }
+        hint="Apply T to each input basis polynomial in B, write the result in order (t³, t², t, 1), and stack as columns."
+        steps={[
+          {
+            title: "Evaluate T on each polynomial in B",
+            body: "Multiply each element of {t², t, 1} by t:",
+            math: "T(t^2)=t^3,\\qquad T(t)=t^2,\\qquad T(1)=t",
+          },
+          {
+            title: "Write coordinates in C = {t³, t², t, 1}",
+            body: "Read coefficients in descending power order:",
+            math: "[t^3]_{\\mathcal{C}}=(1,0,0,0)^T,\\quad [t^2]_{\\mathcal{C}}=(0,1,0,0)^T,\\quad [t]_{\\mathcal{C}}=(0,0,1,0)^T",
+          },
+          {
+            title: "Stack the 4×3 matrix",
+            body: "Dim(output) × dim(input) = 4 × 3:",
+            math: "A_{\\mathcal{B}}^{\\mathcal{C}} = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}",
+          },
+        ]}
+        answer={
+          <MathTex tex="A_{\mathcal{B}}^{\mathcal{C}} = \begin{pmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0\end{pmatrix}" />
+        }
+      />
+
+      <WorkedProblem
+        id="d4-c18-deriv"
+        source="C18 · Slides 18 & 32"
+        title="The derivative map d/dt on polynomials P² → P¹"
+        prompt={
+          <>
+            Consider <MathTex tex="D : \mathcal{P}_{\mathbb{R}}^2 \to \mathcal{P}_{\mathbb{R}}^1" />{" "}
+            given by <MathTex tex="D(p(t)) = p'(t)" />. Find its matrix
+            relative to <MathTex tex="\mathcal{B} = \{1, t, t^2\}" /> and{" "}
+            <MathTex tex="\mathcal{C} = \{1, t\}" />, plus{" "}
+            <MathTex tex="\ker(D)" />.
+          </>
+        }
+        hint="Differentiate 1, t, t² carefully in the ASCENDING order given, then check which polynomials differentiate to zero."
+        steps={[
+          {
+            title: "Differentiate each basis polynomial",
+            body: "Compute D on B = {1, t, t²} in that ascending order:",
+            math: "D(1) = 0 = (0,0)_{\\mathcal{C}},\\quad D(t) = 1 = (1,0)_{\\mathcal{C}},\\quad D(t^2) = 2t = (0,2)_{\\mathcal{C}}",
+          },
+          {
+            title: "Build the 2×3 matrix and kernel",
+            body: "Stack the columns, and set (at²+bt+c)' = 2at + b = 0 ⇒ a = b = 0 while c is free (constant polynomials):",
+            math: "M_{\\mathcal{B}}^{\\mathcal{C}}(D) = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix}, \\qquad \\ker(D) = \\operatorname{span}\\{1\\}",
+          },
+        ]}
+        answer={
+          <>
+            <MathTex tex="M = \begin{pmatrix}0 & 1 & 0\\ 0 & 0 & 2\end{pmatrix}" />,{" "}
+            <MathTex tex="\ker(D) = \{\text{constants}\}" />.
+          </>
+        }
+      />
+
+      <WorkedProblem
         id="d4-c22-3"
         source="C22 · Prob 3"
         title="4×4 matrix of a linear operator M₂ₓ₂ → M₂ₓ₂"
@@ -268,7 +376,7 @@ export function Day4Content() {
             <MathTex tex="T\begin{pmatrix}a & b\\ c & d\end{pmatrix} = \begin{pmatrix}a+2b+3c & 2b-3c+4d\\ 3a-4b-5d & 0\end{pmatrix}" />.
           </>
         }
-        hint="Evaluate T on each of the 4 standard matrices (setting one variable to 1 and the rest to 0) and read entries in order (11, 12, 21, 22)."
+        hint="Evaluate T on each of the 4 standard matrices (setting one variable to 1 and the rest to 0) and collect entries in order (11, 12, 21, 22)."
         steps={[
           {
             title: "Evaluate T on E₁₁ (a=1) and E₁₂ (b=1)",
@@ -280,7 +388,7 @@ export function Day4Content() {
           },
           {
             title: "Stack the 4 columns into a 4×4 matrix",
-            body: "Notice each row simply lists the coefficients of each output entry:",
+            body: "Notice each row lists the coefficients of each output entry:",
             math: "A_{\\mathcal{B}}^{\\mathcal{B}} = \\begin{pmatrix} 1 & 2 & 3 & 0 \\\\ 0 & 2 & -3 & 4 \\\\ 3 & -4 & 0 & -5 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}",
           },
         ]}

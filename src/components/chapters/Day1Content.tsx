@@ -5,6 +5,7 @@ import { MathTex } from "@/components/Math";
 import { MathExplain } from "@/components/MathExplain";
 import { Term } from "@/components/Term";
 import {
+  AlgebraStack,
   BlockCheckpoint,
   Callout,
   H2,
@@ -41,8 +42,9 @@ export function Day1Content() {
             <MathExplain id="rn-tuples">
               <MathTex tex="\mathbb{R}^n" />
             </MathExplain>
-            {" "}— ordered lists of <MathTex tex="n" /> real numbers like{" "}
-            <MathTex tex="(x, y, z)" />. Zero vector: <MathTex tex="(0, \dots, 0)" />.
+            : ordered lists of <MathTex tex="n" /> real numbers such as{" "}
+            <MathTex tex="(1, -2, 5)" /> in <MathTex tex="\mathbb{R}^3" />. Zero vector:{" "}
+            <MathTex tex="(0, \dots, 0)" />.
           </span>
         </li>
         <li className="flex items-start gap-2.5">
@@ -52,8 +54,9 @@ export function Day1Content() {
             <MathExplain id="matrices-mn">
               <MathTex tex="M_{m\times n}(\mathbb{R})" />
             </MathExplain>
-            {" "}— grids with <MathTex tex="m" /> rows and <MathTex tex="n" /> columns.
-            Zero vector: the all-zero matrix.
+            : rectangular <MathTex tex="m" />-by-<MathTex tex="n" /> grids like{" "}
+            <MathTex tex="\begin{pmatrix}1 & 2\\ 0 & -3\end{pmatrix}" /> in{" "}
+            <MathTex tex="M_{2\times 2}(\mathbb{R})" />. Zero vector: the all-zero grid.
           </span>
         </li>
         <li className="flex items-start gap-2.5">
@@ -63,7 +66,8 @@ export function Day1Content() {
             <MathExplain id="polynomials-pn">
               <MathTex tex="\mathcal{P}_{\mathbb{R}}^n[t]" />
             </MathExplain>
-            {" "}— expressions like <MathTex tex="at^2 + bt + c" />. Zero vector:{" "}
+            : expressions such as <MathTex tex="3t^2 - 2t + 5" /> in{" "}
+            <MathTex tex="\mathcal{P}_{\mathbb{R}}^2[t]" />. Zero vector:{" "}
             <MathTex tex="0t^2 + 0t + 0" />.
           </span>
         </li>
@@ -74,14 +78,13 @@ export function Day1Content() {
             <MathExplain id="trivial-space">
               <MathTex tex="\{0\}" />
             </MathExplain>
-            {" "}— contains only the{" "}
-            <Term es="vector nulo">zero vector</Term> (dimension 0).
+            : contains only the <Term es="vector nulo">zero vector</Term> (dimension 0).
           </span>
         </li>
       </ul>
 
       <P>
-        The habit that saves most exam time is simple:{" "}
+        One habit saves the most exam time:{" "}
         <strong className="font-medium text-[#1a1817]">
           always identify what the zero vector looks like in your space first
         </strong>
@@ -91,11 +94,45 @@ export function Day1Content() {
       <H2 id="2-the-fast-3-step-subspace-test">2. The 3-step subspace test</H2>
       <P>
         A <strong className="font-medium text-[#1a1817]"><Term es="subespacio vectorial">subspace</Term></strong>{" "}
-        is a smaller vector space living inside a bigger one. Picture a flat
-        sheet of paper that passes through the origin inside 3D space. If you
-        pick vectors on that sheet, add them together, or stretch and flip
-        them, the result never leaves the sheet.
+        is a smaller vector space living inside a bigger one, such as a flat
+        plane through the origin inside 3D space. Pick any vectors on that
+        plane, add them, or stretch and flip them, and the result stays on the
+        same plane.
       </P>
+
+      <div className="my-5 rounded-2xl border border-[#eceae7] bg-[#faf9f8] p-4">
+        <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-[#7c7670]">
+          Visual contrast · Subspace vs. non-subspace in ℝ²
+        </div>
+        <svg viewBox="0 0 600 165" className="w-full max-w-[580px] mx-auto block" role="img" aria-label="Line y=2x passes through (0,0) as a valid subspace, x+y=2 misses (0,0), and x>0,y>0 breaks on negative scaling">
+          {/* Axes */}
+          <line x1="20" y1="115" x2="290" y2="115" stroke="#c8c3bd" strokeWidth="1.2" />
+          <line x1="120" y1="14" x2="120" y2="152" stroke="#c8c3bd" strokeWidth="1.2" />
+          {/* Valid line y = 2x through origin (120,115) */}
+          <line x1="78" y1="150" x2="168" y2="18" stroke="#059669" strokeWidth="2.4" />
+          <circle cx="120" cy="115" r="4" fill="#059669" />
+          <text x="174" y="30" fontSize="11" fontWeight="700" fill="#047857" fontFamily="monospace">y = 2x (passes (0,0))</text>
+          {/* Misses origin x + y = 2 */}
+          <line x1="88" y1="22" x2="245" y2="145" stroke="#dc2626" strokeWidth="2" strokeDasharray="5 4" />
+          <text x="200" y="103" fontSize="11" fontWeight="600" fill="#be123c" fontFamily="monospace">x + y = 2 (misses 0)</text>
+
+          {/* Right panel: first quadrant x>0, y>0 */}
+          <line x1="330" y1="115" x2="580" y2="115" stroke="#c8c3bd" strokeWidth="1.2" />
+          <line x1="440" y1="14" x2="440" y2="152" stroke="#c8c3bd" strokeWidth="1.2" />
+          <rect x="440" y="20" width="130" height="95" fill="#f59e0b" fillOpacity="0.12" stroke="#d97706" strokeDasharray="4 3" />
+          <circle cx="485" cy="70" r="3.5" fill="#d97706" />
+          <line x1="440" y1="115" x2="485" y2="70" stroke="#d97706" strokeWidth="2" />
+          <line x1="440" y1="115" x2="405" y2="150" stroke="#dc2626" strokeWidth="2" strokeDasharray="4 3" />
+          <circle cx="405" cy="150" r="3.5" fill="#dc2626" />
+          <text x="505" y="42" fontSize="10.5" fontWeight="700" fill="#b45309" fontFamily="monospace">x&gt;0, y&gt;0</text>
+          <text x="336" y="148" fontSize="10.5" fontWeight="600" fill="#be123c" fontFamily="monospace">-1·u exits</text>
+        </svg>
+        <div className="mt-2 flex flex-wrap gap-3 text-[12px] text-[#544f4b]">
+          <span><span className="font-semibold text-emerald-700">● y = 2x:</span> hits (0,0), closed</span>
+          <span><span className="font-semibold text-rose-700">● x + y = 2:</span> misses (0,0)</span>
+          <span><span className="font-semibold text-amber-700">● x &gt; 0, y &gt; 0:</span> -1·u breaks scaling</span>
+        </div>
+      </div>
       <P>
         To prove a smaller set{" "}
         <MathExplain id="w-subset-v">
@@ -106,7 +143,7 @@ export function Day1Content() {
         check these 3 things:
       </P>
 
-      <Callout variant="recipe" title="The 3-step subspace test">
+      <Callout variant="recipe" title="The 3-step subspace test (or compact 2-step form)">
         <ol className="list-decimal space-y-1.5 pl-5">
           <li>
             <strong>Has zero (always check first):</strong> check that{" "}
@@ -128,28 +165,41 @@ export function Day1Content() {
             <MathTex tex="\alpha u" /> is still in <MathTex tex="W" />.
           </li>
         </ol>
+        <p className="mt-2.5 text-[13.5px] text-[#5c5651]">
+          Lecture slides (C11/C13) also merge steps 2 and 3 into one check:{" "}
+          <MathTex tex="0_V \in W" /> and{" "}
+          <MathTex tex="\alpha u + \beta v \in W" /> for all{" "}
+          <MathTex tex="\alpha,\beta \in \mathbb{R}" />.
+        </p>
       </Callout>
 
-      <Callout variant="ojo" title="The 3 classic counterexamples that always fail">
+      <Callout variant="ojo" title="The 4 classic subspace traps that always fail">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            <strong>Nonzero constants in equations:</strong>{" "}
-            <MathTex tex="x + y = 2" /> or <MathTex tex="x = y + 1" /> → fails{" "}
-            <MathTex tex="0 \in S" /> immediately (plugging in{" "}
-            <MathTex tex="0,0" /> gives <MathTex tex="0 = 2" />).
-          </li>
-          <li>
-            <strong>Matrices with fixed nonzero entries:</strong>{" "}
+            <strong>Nonzero constants or fixed matrix entries:</strong>{" "}
+            <MathTex tex="x + y = 2" />, <MathTex tex="x = y + 1" />, or{" "}
             <Term es="matrices triangulares inferiores">lower-triangular matrices</Term>{" "}
-            like <MathTex tex="\begin{pmatrix}1 & 0\\ a & 1\end{pmatrix}" /> →
-            misses the zero matrix, and adding two of them turns the diagonal
-            into 2s instead of 1s.
+            with 1s on the diagonal fail <MathTex tex="0 \in S" /> at once (adding two also turns 1s into 2s).
           </li>
           <li>
-            <strong>Inequalities / sign restrictions:</strong> strictly positive
-            components <MathTex tex="x>0, y>0, z>0" /> → fails{" "}
-            <MathTex tex="0 \in S" /> and breaks as soon as you scale by{" "}
-            <MathTex tex="\alpha = -1" />.
+            <strong>Quadrant signs (<MathTex tex="x \ge 0, y \ge 0" />):</strong>{" "}
+            non-strict inequalities hold zero and pass addition, then fail as soon
+            as you scale by <MathTex tex="\alpha = -1" />. (Strict{" "}
+            <MathTex tex="x > 0" /> fails zero right away.)
+          </li>
+          <li>
+            <strong>Exact degree <MathTex tex="n" /> polynomials (<MathTex tex="\mathbb{P}_{\mathbb{R}}^{n*}[x]" />):</strong>{" "}
+            multiplying a degree-<MathTex tex="n" /> polynomial by{" "}
+            <MathTex tex="0" /> gives <MathTex tex="0" />, which loses degree{" "}
+            <MathTex tex="n" />. Always use degree{" "}
+            <MathTex tex="\le n" /> (<MathTex tex="\mathbb{P}_{\mathbb{R}}^n[x]" />).
+          </li>
+          <li>
+            <strong>Product-zero or <MathTex tex="\det(A)=0" /> traps:</strong>{" "}
+            sets like <MathTex tex="\{x_1 x_2 x_3 = 0\}" /> or{" "}
+            <MathTex tex="\{\det A = 0\}" /> pass zero and scaling, then break
+            on sums: adding two rank-1 matrices can give <MathTex tex="I_2" />{" "}
+            (det 1), and (1,0,0) + (0,1,1) lands at (1,1,1).
           </li>
         </ul>
       </Callout>
@@ -192,11 +242,15 @@ export function Day1Content() {
 
       <H2 id="3-linear-combinations-span">3. Building vectors &amp; span (Linear combinations)</H2>
       <P>
-        A <strong className="font-medium text-[#1a1817]"><Term es="combinación lineal">linear combination</Term></strong>{" "}
-        is a recipe made from starting vectors. You multiply each starting
-        vector <MathTex tex="v_1, \dots, v_k" /> by some real number{" "}
-        <MathTex tex="c_1, \dots, c_k" /> and add them up to build a target
-        vector <MathTex tex="u" />:
+        Take two starting vectors in <MathTex tex="\mathbb{R}^3" />,{" "}
+        <MathTex tex="v_1 = (1, 2, 1)" /> and <MathTex tex="v_2 = (0, 1, 2)" />.
+        Scaling <MathTex tex="v_1" /> by 2 and <MathTex tex="v_2" /> by 1 and
+        adding gives <MathTex tex="(2, 5, 4)" />. A{" "}
+        <strong className="font-medium text-[#1a1817]">
+          <Term es="combinación lineal">linear combination</Term>
+        </strong>{" "}
+        is any target <MathTex tex="u" /> built by scaling starting vectors by
+        numbers <MathTex tex="c_1, \dots, c_k" /> and adding them up:
       </P>
       <MathTex tex="c_1 v_1 + c_2 v_2 + \cdots + c_k v_k = u" block />
       <P>
@@ -216,15 +270,28 @@ export function Day1Content() {
         <MathTex tex="v_1, \dots, v_k" /> is called their{" "}
         <strong className="font-medium text-[#1a1817]">
           <Term es="subespacio generado">span</Term>
-        </strong>
-        , written{" "}
+        </strong>{" "}
+        (the full reach bridged by those starting blocks), written{" "}
         <MathExplain id="span">
           <MathTex tex="\operatorname{span}\{v_1, \dots, v_k\}" />
         </MathExplain>
-        . The span of any list of vectors always forms a valid subspace: setting
-        all weights to 0 gives you the zero vector, and adding or scaling two
-        recipes gives you another recipe using the same starting vectors.
+        . Setting all weights to 0 puts the zero vector inside the span. Adding
+        or scaling two combinations produces another valid combination of the
+        same starting vectors, so any span is automatically a subspace (in fact,
+        the smallest subspace containing them). Slides also write{" "}
+        <MathTex tex="\langle v_1, \dots, v_k \rangle" />.
       </P>
+
+      <Callout variant="ojo" title="Dimension-mismatch trap (C12 #4c · Taller)">
+        <p>
+          Before solving <MathTex tex="c_1 v_1 + \dots + c_k v_k = u" />, verify
+          that <MathTex tex="u" /> belongs to the exact same space as the{" "}
+          <MathTex tex="v_i" />. For instance,{" "}
+          <MathTex tex="(2, -5) \in \mathbb{R}^2" /> can <strong>never</strong>{" "}
+          be built from vectors in <MathTex tex="\mathbb{R}^3" />, because their
+          sizes do not match.
+        </p>
+      </Callout>
 
       <BlockCheckpoint id="d1-3" />
 
@@ -265,7 +332,7 @@ export function Day1Content() {
           },
           {
             title: "Check part b)",
-            body: "Factor out the parameter a — every matrix in S is a scalar multiple of one fixed matrix:",
+            body: "Factor out the parameter a so every matrix in S becomes a scalar multiple of one fixed matrix:",
             math: "A(a) = a \\begin{pmatrix} 1 & 2 & 0 \\\\ 0 & 1 & 2 \\end{pmatrix} \\implies S = \\operatorname{span}\\left\\{\\begin{pmatrix}1 & 2 & 0\\\\ 0 & 1 & 2\\end{pmatrix}\\right\\}",
           },
           {
@@ -345,7 +412,7 @@ export function Day1Content() {
             </div>
           </>
         }
-        hint="Solve for one variable (y = x + z) to extract basis vectors of S. For Q, just pick any vector NOT on the plane S."
+        hint="Rewrite x - y + z = 0 for one variable in terms of the other two so free weights remain. For Q, test a simple vector outside the plane S."
         steps={[
           {
             title: "Prove S is a subspace",
@@ -363,7 +430,7 @@ export function Day1Content() {
           },
           {
             title: "Is Q unique?",
-            body: "NO — any line not lying inside plane S (such as span{(0,1,0)} or span{(0,0,1)}) works for S ⊕ Q = ℝ³, and even a different plane or Q = ℝ³ works for S + Q = ℝ³.",
+            body: "No: any line not lying inside plane S (such as span{(0,1,0)} or span{(0,0,1)}) works for S ⊕ Q = ℝ³, and any different plane or ℝ³ itself satisfies S + Q = ℝ³.",
           },
         ]}
         answer={

@@ -255,13 +255,13 @@ For V = W (one basis B vs canonical Bc): A_B = P⁻¹ A_c P  ⇔  A_c = P A_B P�
     ringColor: "#FB7185",
     checklist: [
       { id: "d6-1", label: "Review the 1-page master formula sheet", minutes: "10 min" },
-      { id: "d6-2", label: "Complete the 10-question True/False drill", minutes: "15 min" },
+      { id: "d6-2", label: "Complete the 16-question True/False drill", minutes: "18 min" },
       { id: "d6-3", label: "Work through the timed 60-min Mock Taller 3 on paper", minutes: "30 min" },
       { id: "d6-4", label: "Grade your answers against the step-by-step rubrics", minutes: "10 min" },
     ],
     toc: [
       { id: "1-1-page-master-cheat-sheet-taller-3", label: "1-page master cheat sheet" },
-      { id: "2-true-false-trap-sprint-10-real-class-questions", label: "True / False sprint (10)" },
+      { id: "2-true-false-trap-sprint-16-real-class-questions", label: "True / False sprint (16)" },
       { id: "3-full-mock-taller-evaluable-3-60-min", label: "Full Mock Taller 3 (60 min)" },
     ],
     copySummary: `# Day 6 — Master Cheat Sheet for Taller Evaluable 3 (Dec 10)
@@ -297,7 +297,9 @@ export const EXAM_GLOSSARY: { en: string; es: string; topic: string }[] = [
   { en: "Matrix representation", es: "Representación matricial / Matriz asociada", topic: "Day 4" },
   { en: "Kernel / Image", es: "Núcleo ker(T) / Imagen Im(T)", topic: "Day 5" },
   { en: "Injective / Surjective / Bijective", es: "Inyectiva / Sobreyectiva / Biyectiva", topic: "Day 5" },
-  { en: "Rank / Rank-Nullity", es: "Rango rg(A) / Teorema de la dimensión", topic: "Day 5" },
+  { en: "Homomorphism / Endomorphism / Isomorphism / Automorphism", es: "Homomorfismo / Endomorfismo / Isomorfismo / Automorfismo", topic: "Day 4" },
+  { en: "Rank / Rank-Nullity / Nullity", es: "Rango rg(A) / Teorema de la dimensión / Nulidad", topic: "Day 3 & 5" },
+  { en: "Rouché–Frobenius condition", es: "Teorema de Rouché–Frobenius (rg A = rg Ā)", topic: "Day 2" },
   { en: "Adjugate matrix", es: "Matriz adjunta Adj(A)", topic: "Day 5" },
 ];
 

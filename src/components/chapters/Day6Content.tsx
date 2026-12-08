@@ -89,19 +89,21 @@ export function Day6Content() {
           </div>
           <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#4c4743]">
             <MathTex tex="\dim V=\dim\ker T+\dim\operatorname{Im} T" />.
-            Invertible (when <MathTex tex="\dim V=\dim W" />) ⇔{" "}
-            <MathTex tex="\det A \neq 0" />, <MathTex tex="[T^{-1}]=A^{-1}" />.
+            A map is invertible (reversible back and forth when{" "}
+            <MathTex tex="\dim V=\dim W" />) iff{" "}
+            <MathTex tex="\det A \neq 0" />, with inverse{" "}
+            <MathTex tex="[T^{-1}]=A^{-1}" />.
           </p>
         </div>
       </div>
 
       <BlockCheckpoint id="d6-1" />
 
-      <H2 id="2-true-false-trap-sprint-10-real-class-questions">2. True / False trap sprint (10 real class questions)</H2>
+      <H2 id="2-true-false-trap-sprint-16-real-class-questions">2. True / False trap sprint (16 real class questions)</H2>
       <P>
         These statements come straight from the C15–C21 lecture slides. Watch
         closely for one missing condition that flips the answer from True to
-        False. Aim for 10/10 before starting the timed mock:
+        False. Aim for 16/16 before starting the timed mock:
       </P>
 
       <VFDrill />
@@ -133,6 +135,7 @@ export function Day6Content() {
             </div>
           </>
         }
+        hint="Solve 2x + y - z = 0 for z using two free variables x and y. For U, test any simple direction outside plane W."
         steps={[
           {
             title: "a) Verify the 3 subspace conditions",
@@ -171,6 +174,7 @@ export function Day6Content() {
             </div>
           </>
         }
+        hint="Row-reduce [A | b] using row 1 to clear rows 2 and 3; a zero row on the left forces the matching right-side entry to equal 0."
         steps={[
           {
             title: "Row-reduce [A | b]",
@@ -212,6 +216,7 @@ export function Day6Content() {
             <MathTex tex="\mathcal{C} = \left\{\begin{pmatrix}1\\1\end{pmatrix}, \begin{pmatrix}1\\-1\end{pmatrix}\right\}" />.
           </>
         }
+        hint="Apply T to each basis polynomial in B first, then express each resulting vector in basis C."
         steps={[
           {
             title: "Evaluate T on every vector of B",
@@ -245,6 +250,7 @@ export function Day6Content() {
             <MathTex tex="A_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix}1 & 0\\ 1 & 2\end{pmatrix}" />.
           </>
         }
+        hint="Build P with B's vectors as columns, invert it for P⁻¹, and apply the same-space conversion formula P · A_B · P⁻¹."
         steps={[
           {
             title: "Write P = P_B^{Bc} and invert it",
@@ -258,7 +264,7 @@ export function Day6Content() {
           },
           {
             title: "Multiply by P⁻¹ on the right",
-            body: "Read off the standard matrix and F(x,y):",
+            body: "Compute the standard matrix and F(x,y) from its rows:",
             math: "A_c = \\begin{pmatrix}2 & 2\\\\ 3 & 4\\end{pmatrix}\\begin{pmatrix}2 & -1\\\\ -1 & 1\\end{pmatrix} = \\begin{pmatrix}2 & 0\\\\ 2 & 1\\end{pmatrix} \\implies F(x,y) = (2x,\\; 2x + y)",
           },
         ]}
@@ -280,6 +286,7 @@ export function Day6Content() {
             </div>
           </>
         }
+        hint="Write the rows of A from the three components of T(x,y,z), then check whether row 3 equals a combination of rows 1 and 2."
         steps={[
           {
             title: "a) Standard matrix A",
@@ -292,7 +299,7 @@ export function Day6Content() {
           },
           {
             title: "c) Invertible?",
-            body: "NO — det(A) = 0, and equivalently ker(T) ≠ {0} (neither injective nor surjective).",
+            body: "No: det(A) = 0, and equivalently ker(T) ≠ {0} (neither injective nor surjective).",
           },
         ]}
         answer={

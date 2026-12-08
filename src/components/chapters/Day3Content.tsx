@@ -20,20 +20,25 @@ export function Day3Content() {
     <>
       <H2 id="1-the-4-fundamental-subspaces-of-a-matrix">1. The 4 fundamental subspaces of a matrix</H2>
       <P>
-        Picture an{" "}
+        Take a{" "}
         <MathExplain id="four-subspaces">
           <MathTex tex="m \times n" />
         </MathExplain>{" "}
-        matrix <MathTex tex="A" /> (with <Term es="rango">rank</Term>{" "}
+        matrix <MathTex tex="A" />, such as a 2-by-3 matrix{" "}
+        <MathTex tex="\begin{pmatrix}1 & 2 & 0\\ 0 & 0 & 1\end{pmatrix}" />{" "}
+        with <Term es="rango">rank</Term>{" "}
         <MathExplain id="rank-rg">
-          <MathTex tex="r = \operatorname{rg}(A)" />
-        </MathExplain>
-        ) as a machine that takes an input <MathTex tex="x" /> and outputs{" "}
-        <MathTex tex="Ax" />. When you solve <MathTex tex="Ax = b" />, you ask
-        two questions: which outputs can the machine reach (<MathTex tex="C(A)" />),
-        and which inputs get sent to zero (<MathTex tex="N(A)" />)? The other
-        two subspaces ask the same two questions for the transpose{" "}
-        <MathTex tex="A^T" />:
+          <MathTex tex="r = \operatorname{rg}(A) = 2" />
+        </MathExplain>{" "}
+        (two independent columns). Multiply <MathTex tex="A" /> by an input{" "}
+        <MathTex tex="x" /> to produce an output <MathTex tex="Ax" />.
+      </P>
+      <P>
+        Solving <MathTex tex="Ax = b" /> asks two direct questions: which
+        outputs <MathTex tex="Ax" /> can reach (<MathTex tex="C(A)" />), and
+        which inputs get crushed to zero (<MathTex tex="N(A)" />). The transpose{" "}
+        <MathTex tex="A^T" /> asks the exact same two questions with rows and
+        columns swapped:
       </P>
 
       <div className="my-5 overflow-hidden rounded-2xl border border-[#eceae7]">
@@ -53,7 +58,9 @@ export function Day3Content() {
               </td>
               <td className="px-3 py-2.5"><MathTex tex="\mathbb{R}^m" /></td>
               <td className="px-3 py-2.5 font-mono font-semibold text-emerald-700"><MathTex tex="r" /></td>
-              <td className="px-4 py-2.5">Pivot columns of <strong>original A</strong></td>
+              <td className="px-4 py-2.5">
+                Pivot columns (first non-zero entry per row, e.g. cols 1 and 3) of <strong>original A</strong>
+              </td>
             </tr>
             <tr>
               <td className="px-4 py-2.5 font-medium text-[#1a1817]">
@@ -95,34 +102,78 @@ export function Day3Content() {
         (since <MathTex tex="A(x_p + x_n) = b + 0 = b" />!).
       </Callout>
 
+      <Callout variant="ojo" title="Why RREF changes C(A) & key exam terms">
+        <p className="mb-1.5">
+          Row reduction combines existing rows (for example, turning{" "}
+          <MathTex tex="\begin{pmatrix}1 & 2\\ 2 & 4\end{pmatrix}" /> into{" "}
+          <MathTex tex="\begin{pmatrix}1 & 2\\ 0 & 0\end{pmatrix}" />). Notice
+          that the nonzero bottom-free rows stay in the same{" "}
+          <Term es="espacio fila">row space</Term> and keep the same null
+          solutions, while column 1 flips from (1, 2) to (1, 0). That is why you
+          always read column-space basis vectors from the{" "}
+          <strong>original</strong> matrix <MathTex tex="A" />.
+        </p>
+        <p className="text-[14px] text-[#5c5651]">
+          Exam terms to recognize: <Term es="nulidad">nullity</Term> means{" "}
+          <MathTex tex="\dim N(A)" /> (<Term es="grados de libertad">degrees of freedom</Term>),
+          and a <Term es="subespacio propio">proper subspace</Term> is any
+          subspace <MathTex tex="W \subset V" /> besides zero or the full space.
+        </p>
+      </Callout>
+
       <BlockCheckpoint id="d3-1" />
 
-      <H2>2. Sum of subspaces & Grassmann&apos;s formula</H2>
+      <H2>2. Sum of subspaces &amp; Grassmann&apos;s formula</H2>
       <P>
-        For two subspaces <MathTex tex="W_1, W_2 \subset V" />, their{" "}
-        <Term es="suma de subespacios">sum</Term>{" "}
-        <MathTex tex="W_1 + W_2 = \{u + v : u \in W_1, v \in W_2\}" /> and their
-        overlap <MathTex tex="W_1 \cap W_2" /> are both subspaces. Just like
-        counting two overlapping circles without double-counting the overlap,
-        their dimensions obey Grassmann&apos;s formula:
+        Take two subspaces <MathTex tex="W_1" /> and <MathTex tex="W_2" /> inside <MathTex tex="V" />.
+        Their sum collects all <MathTex tex="u + v" /> sums, and their
+        intersection collects vectors shared by both. Just like counting two
+        overlapping sets without counting the overlap twice, dimensions obey
+        Grassmann&apos;s formula:
       </P>
       <MathTex tex="\dim(W_1 + W_2) = \dim(W_1) + \dim(W_2) - \dim(W_1 \cap W_2)" block />
       <P>
         For example, two distinct 2D planes through the origin in{" "}
         <MathTex tex="\mathbb{R}^3" /> overlap along a 1D line, so{" "}
-        <MathTex tex="\dim(W_1 + W_2) = 2 + 2 - 1 = 3" /> (together they fill
-        all of 3D space). When <MathTex tex="W_1 + W_2 = V" /> and they have{" "}
-        <strong>zero overlap</strong> (<MathTex tex="W_1 \cap W_2 = \{0\}" />),
-        we call it a{" "}
+        <MathTex tex="\dim(W_1 + W_2) = 2 + 2 - 1 = 3" /> (filling 3D space).
+      </P>
+      <P>
+        When <MathTex tex="W_1 + W_2 = V" /> and they meet only at zero (
+        <MathTex tex="W_1 \cap W_2 = \{0\}" />), the split is called a{" "}
         <strong className="font-medium text-[#1a1817]">
           <Term es="suma directa">direct sum</Term>
         </strong>{" "}
         <MathExplain id="direct-sum">
           <MathTex tex="V = W_1 \oplus W_2" />
         </MathExplain>
-        : every vector in <MathTex tex="V" /> splits <em>uniquely</em> as{" "}
-        <MathTex tex="v_1 + v_2" />.
+        . Every vector in <MathTex tex="V" /> then splits <em>uniquely</em>{" "}
+        into one piece from <MathTex tex="W_1" /> plus one piece from{" "}
+        <MathTex tex="W_2" />.
       </P>
+      <HandNote>
+        Trap: the intersection W₁ ∩ W₂ is always a subspace, whereas the union W₁ ∪ W₂ usually is not (take its span to get W₁ + W₂).
+      </HandNote>
+
+      <div className="my-5 rounded-2xl border border-[#eceae7] bg-[#faf9f8] p-4">
+        <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-[#7c7670]">
+          Visual contrast · Direct sum vs. shared overlap
+        </div>
+        <svg viewBox="0 0 600 132" className="w-full max-w-[580px] mx-auto block" role="img" aria-label="Left panel shows two lines meeting only at origin forming a direct sum; right panel shows two planes sharing a 1D overlap line">
+          {/* Left: Direct sum (two lines crossing at origin only) */}
+          <line x1="25" y1="68" x2="265" y2="68" stroke="#059669" strokeWidth="2.4" />
+          <line x1="145" y1="12" x2="145" y2="118" stroke="#2563eb" strokeWidth="2.4" />
+          <circle cx="145" cy="68" r="4.5" fill="#1a1817" />
+          <text x="155" y="24" fontSize="10.5" fontWeight="700" fill="#1d4ed8" fontFamily="monospace">W2 (y-axis)</text>
+          <text x="172" y="84" fontSize="10.5" fontWeight="700" fill="#047857" fontFamily="monospace">W1 (x-axis)</text>
+          <text x="30" y="114" fontSize="10.5" fill="#047857" fontFamily="monospace">Direct sum: meet only at (0,0)</text>
+
+          {/* Right: Two overlapping planes sharing a 1D line */}
+          <polygon points="340,95 450,25 565,45 455,115" fill="#f59e0b" fillOpacity="0.14" stroke="#d97706" strokeWidth="1.6" />
+          <polygon points="335,35 450,25 570,95 455,105" fill="#7c3aed" fillOpacity="0.12" stroke="#7c3aed" strokeWidth="1.6" />
+          <line x1="365" y1="65" x2="540" y2="65" stroke="#be123c" strokeWidth="2.4" strokeDasharray="4 3" />
+          <text x="415" y="122" fontSize="10.5" fill="#be123c" fontFamily="monospace">Overlap line: subtract dim 1</text>
+        </svg>
+      </div>
 
       <BlockCheckpoint id="d3-2" />
 
@@ -169,6 +220,12 @@ export function Day3Content() {
             invert that matrix to get{" "}
             <MathTex tex="P_{\mathcal{B}_c}^{\mathcal{B}'} = \left(P_{\mathcal{B}'}^{\mathcal{B}_c}\right)^{-1}" />{" "}
             (or solve directly for each standard vector <MathTex tex="[e_j]_{\mathcal{B}'}" />).
+          </li>
+          <li>
+            <strong>Chained between two custom bases <MathTex tex="\mathcal{B}_1 \to \mathcal{B}_2" /> (C17):</strong>{" "}
+            every change-of-basis matrix is invertible, and you can chain via{" "}
+            <MathTex tex="\mathcal{B}_c" />:{" "}
+            <MathTex tex="P_{\mathcal{B}_1}^{\mathcal{B}_2} = P_{\mathcal{B}_c}^{\mathcal{B}_2}\, P_{\mathcal{B}_1}^{\mathcal{B}_c}" />.
           </li>
         </ul>
       </Callout>
@@ -218,7 +275,7 @@ export function Day3Content() {
             <strong>e)</strong> <MathTex tex="\operatorname{rg}(A^T)" />.
           </>
         }
-        hint="Do one row op F₃ ← F₃ - 2F₁ on the augmented matrix [A | b]. Every single part falls out of that."
+        hint="Apply one row operation F₃ ← F₃ - 2F₁ on the augmented matrix [A | b]; all five parts solve from that reduced matrix."
         steps={[
           {
             title: "Gaussian elimination on [A | b]",
@@ -235,8 +292,8 @@ export function Day3Content() {
             math: "x = x_2\\begin{pmatrix}-2\\\\1\\\\0\\\\0\\end{pmatrix} + x_3\\begin{pmatrix}0\\\\0\\\\1\\\\0\\end{pmatrix} \\implies \\mathcal{B}_{N(A)} = \\{(-2,1,0,0),\\;(0,0,1,0)\\}",
           },
           {
-            title: "Parts c) & e): General solution and rg(Aᵀ)",
-            body: "Substitute x₄ = (2b₁ - b₃)/5 into Row 1: x₁ = (-b₁ + 3b₃)/5 - 2x₂, with x₂, x₃ ∈ ℝ free. And rg(Aᵀ) = rg(A) = 2 (sanity check: rg + dim N = 2 + 2 = 4 = n).",
+            title: "Parts c) & e): General solution, C(Aᵀ), N(Aᵀ) & rg(Aᵀ)",
+            body: "Substitute x₄ = (2b₁ - b₃)/5 into Row 1: x₁ = (-b₁ + 3b₃)/5 - 2x₂, with x₂, x₃ ∈ ℝ free. For the transpose spaces: nonzero echelon rows {(1,2,0,3), (0,0,0,-5)} form a basis of C(Aᵀ) with rg(Aᵀ) = 2, and solving Aᵀy = 0 (y₁+2y₃=0, 3y₁+y₃=0 ⇒ y₁=y₃=0) gives N(Aᵀ) = span{(0,1,0)} (dim 1).",
           },
         ]}
         answer={
@@ -245,6 +302,44 @@ export function Day3Content() {
             <MathTex tex="\{(-2,1,0,0),(0,0,1,0)\}" /> · <strong>d)</strong>{" "}
             <MathTex tex="\{(1,0,0),(0,0,1)\}" /> · <strong>e)</strong>{" "}
             <MathTex tex="\operatorname{rg}(A^T)=2" />.
+          </>
+        }
+      />
+
+      <WorkedProblem
+        id="d3-c17-sum-cap"
+        source="C17 · Sum & Intersection"
+        title="Compute bases of W₁ + W₂ and W₁ ∩ W₂ (Grassmann check)"
+        prompt={
+          <>
+            In <MathTex tex="\mathbb{R}^3" />, let{" "}
+            <MathTex tex="W_1 = \{(x,y,z) : x - z = 0\}" /> and{" "}
+            <MathTex tex="W_2 = \{(x,y,z) : y + z = 0\}" />. Find bases and
+            dimensions for <MathTex tex="W_1 \cap W_2" /> and{" "}
+            <MathTex tex="W_1 + W_2" />, and verify Grassmann&apos;s formula.
+          </>
+        }
+        hint="To find the intersection, put both defining equations into one homogeneous system. To find the sum, pool the two bases together and keep independent vectors."
+        steps={[
+          {
+            title: "1) Find W₁ ∩ W₂ by combining the equations",
+            body: "A vector sits in both planes iff x - z = 0 and y + z = 0 at the same time (giving x = z and y = -z):",
+            math: "(x,y,z) = z(1,-1,1) \\implies \\mathcal{B}_{W_1\\cap W_2} = \\{(1,-1,1)\\},\\quad \\dim(W_1\\cap W_2)=1",
+          },
+          {
+            title: "2) Find bases of W₁ and W₂ separately",
+            body: "Each is a plane in ℝ³ (dim 2): W₁ has x=z so B₁ = {(1,0,1),(0,1,0)}; W₂ has y=-z so B₂ = {(1,0,0),(0,-1,1)}.",
+          },
+          {
+            title: "3) Find W₁ + W₂ from B₁ ∪ B₂ & check Grassmann",
+            body: "Stack the 4 generators as columns (or check first 3): det[(1,0,1),(0,1,0),(1,0,0)] = -1 ≠ 0, so they reach rank 3 and fill all of ℝ³.",
+            math: "\\dim(W_1 + W_2) = 2 + 2 - 1 = 3 \\implies W_1 + W_2 = \\mathbb{R}^3",
+          },
+        ]}
+        answer={
+          <>
+            <MathTex tex="W_1 \cap W_2 = \operatorname{span}\{(1,-1,1)\}" /> (dim 1) and{" "}
+            <MathTex tex="W_1 + W_2 = \mathbb{R}^3" /> (dim 3).
           </>
         }
       />

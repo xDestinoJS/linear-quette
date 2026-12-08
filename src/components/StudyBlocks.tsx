@@ -105,11 +105,50 @@ export interface ProblemStep {
   math?: string;
 }
 
+export interface AlgebraStackStep {
+  tex: string;
+  tag: string;
+}
+
+export function AlgebraStack({
+  title,
+  steps,
+}: {
+  title?: string;
+  steps: AlgebraStackStep[];
+}) {
+  return (
+    <div className="my-5 rounded-2xl border border-[#eceae7] border-l-4 border-l-emerald-600 bg-[#faf9f8] px-4 py-3.5">
+      {title && (
+        <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-emerald-800">
+          {title}
+        </div>
+      )}
+      <div className="space-y-2">
+        {steps.map((s, idx) => (
+          <div
+            key={idx}
+            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#eceae7] bg-white px-3 py-1.5"
+          >
+            <div className="overflow-x-auto">
+              <MathTex tex={s.tex} />
+            </div>
+            <span className="font-mono text-[11px] font-medium text-emerald-700">
+              [{s.tag}]
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function WorkedProblem({
   id,
   source,
   title,
   prompt,
+  orientationHint,
   hint,
   steps,
   answer,
@@ -118,15 +157,22 @@ export function WorkedProblem({
   source: string;
   title: string;
   prompt: React.ReactNode;
+  orientationHint?: React.ReactNode;
   hint?: React.ReactNode;
   steps: ProblemStep[];
   answer?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const [showHint, setShowHint] = useState(false);
+  const [hintLevel, setHintLevel] = useState<0 | 1 | 2>(0);
   const [revealedSteps, setRevealedSteps] = useState(0);
   const { solvedProblems, toggleProblemSolved } = useStudyProgress();
   const isSolved = !!solvedProblems[id];
+
+  const derivedOrientation =
+    orientationHint ??
+    (steps[0]?.title
+      ? `Start Step 1 by focusing on: ${steps[0].title}.`
+      : "Identify the target definition or matrix setup before computing.");
 
   const revealAll = () => {
     setOpen(true);
@@ -163,11 +209,15 @@ export function WorkedProblem({
           {hint && (
             <button
               type="button"
-              onClick={() => setShowHint((v) => !v)}
+              onClick={() => setHintLevel((lvl) => (lvl === 2 ? 0 : ((lvl + 1) as 0 | 1 | 2)))}
               className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3df] bg-[#faf9f8] px-3 py-1.5 text-[12.5px] font-medium text-[#544f4b] transition-colors hover:bg-[#f2f0ed] cursor-pointer"
             >
               <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
-              {showHint ? "Hide hint" : "Show hint"}
+              {hintLevel === 0
+                ? "Hint 1: Where to start"
+                : hintLevel === 1
+                  ? "Hint 2: Formula / method"
+                  : "Hide hints"}
             </button>
           )}
           <button
@@ -209,16 +259,28 @@ export function WorkedProblem({
         </div>
 
         <AnimatePresence>
-          {showHint && hint && (
+          {hintLevel >= 1 && hint && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden"
             >
-              <div className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-[14px] leading-relaxed text-amber-950">
-                <strong className="font-medium">Hint: </strong>
-                {hint}
+              <div className="mt-3 space-y-2 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-[14px] leading-relaxed text-amber-950">
+                <div>
+                  <strong className="font-mono text-[11px] uppercase tracking-wide text-amber-800">
+                    Hint 1 (Where to start):{" "}
+                  </strong>
+                  <span>{derivedOrientation}</span>
+                </div>
+                {hintLevel >= 2 && (
+                  <div className="border-t border-amber-200/70 pt-2">
+                    <strong className="font-mono text-[11px] uppercase tracking-wide text-amber-800">
+                      Hint 2 (Method):{" "}
+                    </strong>
+                    <span>{hint}</span>
+                  </div>
+                )}
               </div>
             </motion.div>
           )}

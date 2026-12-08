@@ -61,19 +61,22 @@ export function Day5Content() {
 
       <BlockCheckpoint id="d5-1" />
 
-      <H2 id="2-kernel-ker-t-image-im-t-rank-nullity">2. Kernel ker(T), Image Im(T) &amp; Rank-Nullity</H2>
+      <H2 id="2-kernel-ker-t-image-im-t-rank-nullity">2. Which inputs crush to zero, and which outputs exist? (Kernel, Image &amp; Rank-Nullity)</H2>
       <P>
-        To understand how a linear map <MathTex tex="T" /> behaves, you look at
-        two subspaces: the{" "}
+        Take a 2-by-2 projection matrix{" "}
+        <MathTex tex="A = \begin{pmatrix}1 & 0\\ 0 & 0\end{pmatrix}" />. It sends
+        every horizontal vector <MathTex tex="(x, 0)" /> to itself and flattens
+        every vertical vector <MathTex tex="(0, y)" /> to zero.
+      </P>
+      <P>
+        Two subspaces describe every linear map <MathTex tex="T" />:{" "}
         <strong className="font-medium text-[#1a1817]"><Term es="núcleo">kernel</Term></strong>{" "}
-        (all inputs that <MathTex tex="T" /> sends to zero) and the{" "}
+        means all inputs crushed to zero (<MathTex tex="T(v) = 0" />), and{" "}
         <strong className="font-medium text-[#1a1817]"><Term es="imagen">image</Term></strong>{" "}
-        (all outputs that <MathTex tex="T" /> can reach). They match{" "}
-        <MathTex tex="N(A)" /> and <MathTex tex="C(A)" /> from Day 3 (
-        <MathExplain id="ker-im">
-          <MathTex tex="\ker(T),\; \operatorname{Im}(T)" />
-        </MathExplain>
-        ):
+        means all outputs that <MathTex tex="T" /> can reach. They match{" "}
+        <MathTex tex="N(A)" /> and <MathTex tex="C(A)" /> from Day 3, while{" "}
+        <Term es="rango">rank</Term> counts the dimension of the surviving image{" "}
+        (how many independent output directions survive):
       </P>
 
       <div className="my-5 grid gap-3 sm:grid-cols-2">
@@ -101,6 +104,9 @@ export function Day5Content() {
       </div>
 
       <MathTex tex="\dim(V) = \dim(\ker T) + \dim(\operatorname{Im} T), \qquad \operatorname{rg}(T) = \dim(\operatorname{Im} T) = \operatorname{rg}(A)" block />
+      <HandNote>
+        Also useful on True/False theory questions (C18): for any subspace L ⊂ V, its image T(L) is a subspace of W and dim T(L) ≤ dim L.
+      </HandNote>
 
       <KernelImageLab />
       <HandNote>
@@ -109,7 +115,7 @@ export function Day5Content() {
 
       <BlockCheckpoint id="d5-2" />
 
-      <H2>3. Injective, surjective, bijective & invertible</H2>
+      <H2>3. When is a linear map reversible? (Injective, surjective, bijective &amp; invertible)</H2>
 
       <Callout variant="theorem" title="Fast classification rules for T : V → W (matrix A is m×n)">
         <ul className="list-disc space-y-2 pl-5">
@@ -133,8 +139,8 @@ export function Day5Content() {
           </li>
           <li>
             <strong>
-              <Term es="invertible">Invertible</Term> (reversible 1-to-1 match,
-              only when <MathTex tex="\dim V = \dim W" />):
+              <Term es="invertible">Invertible</Term> (every output reverses
+              uniquely back to one input when <MathTex tex="\dim V = \dim W" />):
             </strong>{" "}
             all 5 conditions mean the same thing (
             <MathExplain id="iff">
@@ -147,6 +153,13 @@ export function Day5Content() {
               <MathTex tex="\det(A) \neq 0" />
             </MathExplain>
             . Its inverse map has matrix <MathTex tex="[T^{-1}] = A^{-1}" />.
+          </li>
+          <li>
+            <strong>Adjugate inverse (<MathTex tex="\operatorname{Adj}(A)" />):</strong>{" "}
+            if asked to invert via{" "}
+            <MathTex tex="A^{-1} = \frac{1}{\det A}\operatorname{Adj}(A)" />,
+            build each cofactor <MathTex tex="(-1)^{i+j}\det(M_{ij})" /> and{" "}
+            <strong>transpose</strong> the cofactor matrix.
           </li>
         </ul>
       </Callout>
@@ -215,6 +228,76 @@ export function Day5Content() {
       />
 
       <WorkedProblem
+        id="d5-listado-8b"
+        source="TL Sheet #8b · C21 Two-Method Check"
+        title="Different-space A' = D·A·C when V ≠ W (ℝ³ → ℝ²)"
+        prompt={
+          <>
+            Let <MathTex tex="T : \mathbb{R}^3 \to \mathbb{R}^2" /> be{" "}
+            <MathTex tex="T(a,b,c)^T = (2a+3b-c,\; 4b+5c)^T" />. Find{" "}
+            <MathTex tex="A_{\mathcal{B}}^{\mathcal{C}}" /> for{" "}
+            <MathTex tex="\mathcal{B} = \{(1,0,0),(1,1,0),(1,1,1)\}" /> and{" "}
+            <MathTex tex="\mathcal{C} = \{(1,1),(0,1)\}" /> using{" "}
+            <MathTex tex="A' = D \cdot A \cdot C" /> (and verify directly).
+          </>
+        }
+        hint="Write the 2×3 standard matrix A first. Then C converts B → Bc (put B in columns) and D = (P_C^{Bc})⁻¹ converts Bc → C."
+        steps={[
+          {
+            title: "Build A, C, and D",
+            body: "Here dim V = 3 ≠ dim W = 2, so C is 3×3 and D is 2×2:",
+            math: "A = \\begin{pmatrix}2 & 3 & -1\\\\ 0 & 4 & 5\\end{pmatrix},\\quad C = \\begin{pmatrix}1 & 1 & 1\\\\ 0 & 1 & 1\\\\ 0 & 0 & 1\\end{pmatrix},\\quad D = \\begin{pmatrix}1 & 0\\\\ 1 & 1\\end{pmatrix}^{-1} = \\begin{pmatrix}1 & 0\\\\ -1 & 1\\end{pmatrix}",
+          },
+          {
+            title: "Multiply A' = D · A · C",
+            body: "First compute AC, then left-multiply by D:",
+            math: "AC = \\begin{pmatrix}2 & 5 & 4\\\\ 0 & 4 & 9\\end{pmatrix} \\implies D(AC) = \\begin{pmatrix}2 & 5 & 4\\\\ -2 & -1 & 5\\end{pmatrix}",
+          },
+          {
+            title: "Direct evaluation sanity check",
+            body: "T(1,0,0)=(2,0)=2(1,1)-2(0,1); T(1,1,0)=(5,4)=5(1,1)-1(0,1); T(1,1,1)=(4,9)=4(1,1)+5(0,1) ✓.",
+          },
+        ]}
+        answer={
+          <MathTex tex="A_{\mathcal{B}}^{\mathcal{C}} = \begin{pmatrix}2 & 5 & 4\\ -2 & -1 & 5\end{pmatrix}" />
+        }
+      />
+
+      <WorkedProblem
+        id="d5-c21-polyker"
+        source="C21 · Slides 17–18"
+        title="Kernel & image on polynomials (P²[x] → ℝ²)"
+        prompt={
+          <>
+            Let <MathTex tex="T : \mathcal{P}_{\mathbb{R}}^2[x] \to \mathbb{R}^2" />{" "}
+            be defined by <MathTex tex="T(ax^2 + bx + c) = (2a,\; b-c)" />. Find
+            bases and dimensions of <MathTex tex="\ker(T)" /> and{" "}
+            <MathTex tex="\operatorname{Im}(T)" />, and classify <MathTex tex="T" />.
+          </>
+        }
+        hint="Set (2a, b-c) = (0,0) for the kernel, and evaluate T on the basis {x², x, 1} for the image."
+        steps={[
+          {
+            title: "Find ker(T)",
+            body: "2a = 0 ⇒ a = 0 and b - c = 0 ⇒ b = c. Every polynomial in ker(T) looks like b(x + 1):",
+            math: "\\ker(T) = \\operatorname{span}\\{x + 1\\},\\qquad \\dim(\\ker T) = 1",
+          },
+          {
+            title: "Find Im(T) and check Rank-Nullity",
+            body: "Evaluate T on {x², x, 1}: T(x²)=(2,0), T(x)=(0,1), T(1)=(0,-1). Since (2,0) and (0,1) have det = 2 ≠ 0, they span all of ℝ²:",
+            math: "\\operatorname{Im}(T) = \\mathbb{R}^2 \\;(\\dim = 2),\\qquad \\dim(\\mathcal{P}^2) = 3 = 1 + 2 \\;\\checkmark",
+          },
+        ]}
+        answer={
+          <>
+            <MathTex tex="\mathcal{B}_{\ker T}=\{x+1\}" /> (dim 1),{" "}
+            <MathTex tex="\operatorname{Im} T = \mathbb{R}^2" /> (dim 2).{" "}
+            <strong>Surjective, not injective.</strong>
+          </>
+        }
+      />
+
+      <WorkedProblem
         id="d5-c22-1"
         source="C22 · Prob 1 (classic exam question)"
         title="Standard matrix, ker(F), Im(F), injective & surjective"
@@ -231,7 +314,7 @@ export function Day5Content() {
         steps={[
           {
             title: "Standard matrix A (2×3)",
-            body: "Read coefficients of x, y, z by row (or images F(e₁)=(1,2), F(e₂)=(1,-1), F(e₃)=(0,1) by column):",
+            body: "Collect coefficients of x, y, z by row (or images F(e₁)=(1,2), F(e₂)=(1,-1), F(e₃)=(0,1) by column):",
             math: "A = \\begin{pmatrix} 1 & 1 & 0 \\\\ 2 & -1 & 1 \\end{pmatrix}",
           },
           {

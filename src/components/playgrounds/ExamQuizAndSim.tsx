@@ -168,6 +168,83 @@ const VF_QUESTIONS: VFQuestion[] = [
       </>
     ),
   },
+  {
+    id: "vf-11",
+    source: "C16 · Prob 6c #1",
+    statement: "For any square matrix A, if its columns are linearly dependent, then its rows are also linearly dependent.",
+    answer: true,
+    explanation: (
+      <>
+        <strong>True</strong> (for square <MathTex tex="n \times n" /> matrices). Because{" "}
+        <MathTex tex="\operatorname{rg}(A^T) = \operatorname{rg}(A) < n" />, the <MathTex tex="n" /> rows cannot all be independent. (Careful: for a wide <MathTex tex="2 \times 3" /> rank-2 matrix, columns are l.d. while rows are l.i.)
+      </>
+    ),
+  },
+  {
+    id: "vf-12",
+    source: "C17 · Slide 21",
+    statement: "Row operations preserve the column space C(A), so the pivot columns of the echelon matrix always form a basis of C(A).",
+    answer: false,
+    explanation: (
+      <>
+        <strong>False.</strong> Row operations preserve the row space{" "}
+        <MathTex tex="C(A^T)" /> and null space <MathTex tex="N(A)" />, but can alter{" "}
+        <MathTex tex="C(A)" />. Always pick pivot columns from the <em>original</em> matrix <MathTex tex="A" />.
+      </>
+    ),
+  },
+  {
+    id: "vf-13",
+    source: "C17 · Slides 29–31",
+    statement: "If W₁ and W₂ are two subspaces of V, then their union W₁ ∪ W₂ is always a subspace of V.",
+    answer: false,
+    explanation: (
+      <>
+        <strong>False.</strong> Both the intersection <MathTex tex="W_1 \cap W_2" /> and sum{" "}
+        <MathTex tex="W_1 + W_2" /> are always subspaces, whereas two lines through the origin in <MathTex tex="\mathbb{R}^2" /> have a union that fails vector addition.
+      </>
+    ),
+  },
+  {
+    id: "vf-14",
+    source: "C17 · Slide 6",
+    statement: (
+      <>
+        Every <Term es="matriz de cambio de base">change-of-basis matrix</Term>{" "}
+        <MathTex tex="P_{\mathcal{B}'}^{\mathcal{B}}" /> is invertible, with{" "}
+        <MathTex tex="(P_{\mathcal{B}'}^{\mathcal{B}})^{-1} = P_{\mathcal{B}}^{\mathcal{B}'}" />.
+      </>
+    ),
+    answer: true,
+    explanation: (
+      <>
+        <strong>True.</strong> Its columns are coordinates of a basis <MathTex tex="\mathcal{B}'" />, so they are linearly independent and the square matrix is always invertible.
+      </>
+    ),
+  },
+  {
+    id: "vf-15",
+    source: "C15 · Slide 18",
+    statement: "Changing the order of the vectors inside a basis keeps every vector's coordinate tuple unchanged.",
+    answer: false,
+    explanation: (
+      <>
+        <strong>False.</strong> Swapping <MathTex tex="\{1, x, x^2\}" /> to <MathTex tex="\{x^2, x, 1\}" /> reverses the coordinate slots, so basis order always matters.
+      </>
+    ),
+  },
+  {
+    id: "vf-16",
+    source: "C18 · Slide 21",
+    statement: "If L is a k-dimensional subspace of V and T : V → W is linear, then dim T(L) ≤ k.",
+    answer: true,
+    explanation: (
+      <>
+        <strong>True.</strong> Transforming a basis of <MathTex tex="L" /> (k vectors) produces k vectors that span{" "}
+        <MathTex tex="T(L)" />, so <MathTex tex="\dim T(L) \le k" /> (and <MathTex tex="T(L)" /> is a subspace of <MathTex tex="W" />).
+      </>
+    ),
+  },
 ];
 
 export function VFDrill() {

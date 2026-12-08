@@ -58,9 +58,11 @@ export function Day2Content() {
             <MathTex tex="\iff" />{" "}
             <MathExplain id="rank-rg">
               <MathTex tex="\operatorname{rg}(A) = k" />
-            </MathExplain>{" "}
-            (every column has a <Term es="pivote">pivot</Term>, i.e.{" "}
-            <MathTex tex="N(A)=\{0\}" />).
+            </MathExplain>
+            , meaning its <Term es="rango">rank</Term> (count of surviving independent columns) equals{" "}
+            <MathTex tex="k" /> so every column gets a{" "}
+            <Term es="pivote">pivot</Term> (first non-zero entry leading a simplified row) and{" "}
+            <MathTex tex="N(A)=\{0\}" />.
           </li>
           <li>
             <strong>Instant LD red flags (no math needed):</strong>
@@ -71,7 +73,17 @@ export function Day2Content() {
                 you have more vectors than the space&apos;s dimension (
                 <MathTex tex="k > \dim V" />).
               </li>
+              <li>
+                a subset of an <Term es="linealmente independiente (l.i.)">l.i.</Term>{" "}
+                set is always l.i.; any superset containing an l.d. set is l.d.
+              </li>
             </ul>
+          </li>
+          <li>
+            <strong>Rouché–Frobenius link:</strong>{" "}
+            <MathTex tex="Ax = b" /> has a solution iff{" "}
+            <MathTex tex="\operatorname{rg}(A) = \operatorname{rg}(\bar{A})" />{" "}
+            (augmenting by <MathTex tex="b" /> adds no new pivot).
           </li>
         </ul>
       </Callout>
@@ -90,11 +102,16 @@ export function Day2Content() {
         Think of a{" "}
         <strong className="font-medium text-[#1a1817]"><Term es="base">basis</Term></strong>{" "}
         <MathTex tex="\mathcal{B}" /> as the minimal toolkit you need to build an
-        entire space. You want <strong>no duplicate tools</strong> (linearly
-        independent) and <strong>enough reach to build every vector</strong> (
-        <Term es="sistema generador">spanning set</Term>). The{" "}
+        entire space. Officially, it is a{" "}
+        <Term es="conjunto independiente maximal">maximal independent set</Term>{" "}
+        (no duplicate tools) and a{" "}
+        <Term es="conjunto generador minimal">minimal spanning set</Term>{" "}
+        (reaches every vector). The{" "}
         <strong className="font-medium text-[#1a1817]">dimension</strong>{" "}
         <MathTex tex="\dim(V)" /> counts how many vectors sit in that toolkit.
+        Watch out: <strong>order counts</strong>, so swapping{" "}
+        <MathTex tex="\{1, x, x^2\}" /> into <MathTex tex="\{x^2, x, 1\}" />{" "}
+        reverses every vector&apos;s coordinates.
       </P>
 
       <P>
@@ -165,24 +182,23 @@ export function Day2Content() {
             <strong>1) A set is NOT the same thing as its span:</strong> take
             all vectors in <MathTex tex="\mathbb{R}^3" /> with strictly positive
             numbers (<MathTex tex="x>0, y>0, z>0" />). That set is{" "}
-            <strong>not a subspace</strong> (it misses{" "}
-            <MathTex tex="(0,0,0)" /> and negatives). <em>However</em>, when you
-            take its <MathTex tex="\operatorname{span}" />, you are allowed to
-            multiply by negative numbers too — grab 3 independent positive
-            vectors like <MathTex tex="(1,1,1), (2,1,1), (1,2,1)" /> and their
-            combinations fill <strong>all of <MathTex tex="\mathbb{R}^3" /></strong>.
+            <strong>not a subspace</strong> because it misses{" "}
+            <MathTex tex="(0,0,0)" /> and negatives. <em>However</em>, when you
+            take its <MathTex tex="\operatorname{span}" />, you can multiply by
+            negative scalars too: grab 3 independent positive vectors like{" "}
+            <MathTex tex="(1,1,1), (2,1,1), (1,2,1)" /> and their combinations
+            fill <strong>all of <MathTex tex="\mathbb{R}^3" /></strong>.
           </p>
           <p>
             <strong>2) All columns of a matrix vs. a basis of its column space:</strong>{" "}
-            the combinations of a matrix&apos;s columns form its{" "}
-            <Term es="espacio columna">column space</Term> <MathTex tex="C(A)" />{" "}
-            (more on Day 3). Look at{" "}
+            the combinations of vectors in <MathTex tex="A" /> form
+            its <Term es="espacio columna">column space</Term>{" "}
+            <MathTex tex="C(A)" /> (covered on Day 3). Look at{" "}
             <MathTex tex="A = \begin{pmatrix}1 & 2\\ 3 & 6\end{pmatrix}" />:
             column 2 is just <MathTex tex="2 \times" /> column 1. Both columns
-            together still <em>span</em> the exact same line{" "}
-            <MathTex tex="C(A)" />, but they are <strong>not a basis</strong>{" "}
-            because column 2 is a duplicate — you drop duplicates and keep only
-            the independent (“pivot”) column{" "}
+            together span the exact same line <MathTex tex="C(A)" />. Yet they
+            are <strong>not a basis</strong> because column 2 is a duplicate, so
+            drop it and keep only the pivot column{" "}
             <MathTex tex="\begin{pmatrix}1\\ 3\end{pmatrix}" />.
           </p>
         </div>
@@ -197,7 +213,7 @@ export function Day2Content() {
           </>
         }
         options={[
-          { label: "Nothing yet — you still have to prove they span all degree ≤ 2 polynomials." },
+          { label: "Nothing yet: you still have to prove they span all degree ≤ 2 polynomials." },
           { label: "They are automatically a basis of P²[x], because dim(P²[x]) = 3." },
           { label: "They must be l.d. because the max degree is 2." },
         ]}
@@ -231,7 +247,7 @@ export function Day2Content() {
       <WorkedProblem
         id="d2-listado-1"
         source="EV Sheet · #1"
-        title="Is B a basis of S? Extract a basis and extend to ℝ⁴"
+        title="Is B a basis of S? Find a basis and extend to ℝ⁴"
         prompt={
           <>
             Let <MathTex tex="S \subset \mathbb{R}^4" /> be the subspace spanned
@@ -242,7 +258,7 @@ export function Day2Content() {
             <MathTex tex="\mathbb{R}^4" />.
           </>
         }
-        hint="Add the first two vectors in your head before setting up a matrix — the third one will look familiar."
+        hint="Add the first two vectors entry-by-entry before setting up a matrix, and compare the sum with the third vector."
         steps={[
           {
             title: "Check linear independence of B",
@@ -250,7 +266,7 @@ export function Day2Content() {
             math: "v_3 = v_1 + v_2 \\implies \\mathcal{B} \\text{ is l.d.}",
           },
           {
-            title: "Extract a basis of S",
+            title: "Keep an independent basis of S",
             body: "Drop the redundant vector v₃. The remaining two v₁=(-1,0,-1,1) and v₂=(0,1,0,-1) are not multiples of each other, so they are l.i. and span S:",
             math: "\\mathcal{B}_S = \\{(-1,0,-1,1),\\; (0,1,0,-1)\\}, \\qquad \\dim(S) = 2",
           },
@@ -266,6 +282,81 @@ export function Day2Content() {
             <MathTex tex="\{(-1,0,-1,1),(0,1,0,-1)\}" />. Extended to{" "}
             <MathTex tex="\mathbb{R}^4" />:{" "}
             <MathTex tex="\{(-1,0,-1,1),(0,1,0,-1),(0,0,1,0),(0,0,0,1)\}" />.
+          </>
+        }
+      />
+
+      <WorkedProblem
+        id="d2-listado-2"
+        source="EV Sheet · #2"
+        title="Prove 4 vectors form a basis of ℝ⁴"
+        prompt={
+          <>
+            Show that{" "}
+            <MathTex tex="\mathcal{B} = \{(1,1,1,1),\; (1,1,1,0),\; (1,1,0,0),\; (1,0,0,0)\}" />{" "}
+            forms a <Term es="base">basis</Term> of <MathTex tex="\mathbb{R}^4" />.
+          </>
+        }
+        hint="Use the 4-vectors-in-ℝ⁴ shortcut: once you prove linear independence (4 pivots or nonzero determinant), spanning comes free."
+        steps={[
+          {
+            title: "Count vectors against dim(ℝ⁴)",
+            body: "We have 4 vectors inside ℝ⁴ (dim = 4), so proving linear independence automatically proves they span ℝ⁴.",
+          },
+          {
+            title: "Put the vectors as columns and find det",
+            body: "Put the 4 vectors into a 4×4 matrix and look at the anti-diagonal (all 1s above the anti-diagonal, 0s below):",
+            math: "A = \\begin{pmatrix} 1 & 1 & 1 & 1 \\\\ 1 & 1 & 1 & 0 \\\\ 1 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\end{pmatrix}",
+          },
+          {
+            title: "Swap rows to make it lower-triangular",
+            body: "Two row swaps (R₁↔R₄ and R₂↔R₃) put 1s along the main diagonal with 0s above, keeping the determinant sign positive (+1):",
+            math: "\\det(A) = (+1)\\cdot 1\\cdot 1\\cdot 1\\cdot 1 = 1 \\neq 0 \\implies 4\\text{ pivots (l.i.)}",
+          },
+        ]}
+        answer={
+          <>
+            Since <MathTex tex="\det(A) = 1 \neq 0" />, the 4 vectors are l.i. in{" "}
+            <MathTex tex="\mathbb{R}^4" />, hence a{" "}
+            <strong>basis of <MathTex tex="\mathbb{R}^4" /></strong>.
+          </>
+        }
+      />
+
+      <WorkedProblem
+        id="d2-listado-3a"
+        source="EV Sheet · #3a"
+        title="4 vectors in ℝ³ + implicit equation of span"
+        prompt={
+          <>
+            Test linear independence, find a basis of the{" "}
+            <Term es="subespacio generado">span</Term>, compute its dimension,
+            and write the <strong>cartesian equation</strong> of{" "}
+            <MathTex tex="S = \operatorname{span}\{(1,1,1),\; (1,3,2),\; (1,-1,0),\; (3,5,4)\}" />.
+          </>
+        }
+        hint="4 vectors in ℝ³ can never be l.i. Row-reduce them in an augmented matrix (A | x,y,z) to extract the basis and the implicit plane equation."
+        steps={[
+          {
+            title: "Spot LD immediately (4 > 3)",
+            body: "We have 4 vectors inside 3D space (dim = 3), so they must be linearly dependent without doing any algebra.",
+          },
+          {
+            title: "Row-reduce columns with target (x, y, z) on the right",
+            body: "Write the 4 vectors as columns and track what keeps (x, y, z) consistent:",
+            math: "\\left(\\begin{array}{cccc|c} 1 & 1 & 1 & 3 & x \\\\ 1 & 3 & -1 & 5 & y \\\\ 1 & 2 & 0 & 4 & z \\end{array}\\right) \\xrightarrow{R_2-R_1,\\;R_3-R_1} \\left(\\begin{array}{cccc|c} 1 & 1 & 1 & 3 & x \\\\ 0 & 2 & -2 & 2 & y-x \\\\ 0 & 1 & -1 & 1 & z-x \\end{array}\\right)",
+          },
+          {
+            title: "Eliminate the last row for the cartesian equation",
+            body: "Take R₃ − ½R₂ to clear row 3 on the left. For (x,y,z) to stay in the span, the right side must also equal 0:",
+            math: "(z - x) - \\tfrac{1}{2}(y - x) = 0 \\iff x + y - 2z = 0",
+          },
+        ]}
+        answer={
+          <>
+            <strong>L.d.</strong> (<MathTex tex="4 > 3" />). Basis{" "}
+            <MathTex tex="\{(1,1,1),(1,3,2)\}" />, <MathTex tex="\dim(S)=2" />,
+            cartesian equation <MathTex tex="x + y - 2z = 0" />.
           </>
         }
       />
